@@ -1,0 +1,124 @@
+% Standalone figure body. For inclusion, add \usepackage{tikz}
+% to the preamble and \input{base-layouts} after the face definitions.
+\begin{figure}[tb]
+\centering
+\begingroup
+\tikzset{
+  kur scale/.style={x=2.75mm,y=2.75mm,
+                    line cap=round,line join=round},
+  kur border/.style={draw=black,line width=.51pt},
+  kur chord/.style={draw=black,line width=.69pt},
+  kur aux/.style={draw=black,line width=.64pt,
+                  dash pattern=on 2.2pt off 1.65pt},
+  kur lab/.style={font=\scriptsize,inner sep=.65pt,text=black},
+  kur dot/.style={circle,fill=black,inner sep=0pt,minimum size=3.0pt},
+  kur mark/.style={circle,fill=black,inner sep=0pt,minimum size=1.6pt},
+  kur cross/.style={circle,fill=white,draw=black,line width=.39pt,
+                     inner sep=0pt,minimum size=3.0pt}}
+\newcommand{\kurBounds}{%
+  \path[use as bounding box] (-8.25,-6.5) rectangle (8.25,8.85);}
+\newcommand{\kurBipartite}{%
+  \coordinate (a) at (-4,2);
+  \coordinate (b) at (0,4);
+  \coordinate (c) at (4,2);
+  \coordinate (d) at (4,-2);
+  \coordinate (e) at (0,-4);
+  \coordinate (f) at (-4,-2);
+  \draw[kur border] (a)--(b)--(c)--(d)--(e)--(f)--cycle;
+  \draw[kur border] (a)--(d) (b)--(e);
+  \draw[kur border] (c)--(6,5)--(3,7)--(-6,7)--(-7,1)--(f);}
+\newcommand{\kurBipartiteLabels}{%
+  \foreach \p in {a,b,c,d,e,f}{\node[kur dot] at (\p) {};}
+  \node[kur cross] at (0,0) {};
+  \node[kur lab] at (-4.53,2.46) {$0$};
+  \node[kur lab] at (-.54,4.43) {$1$};
+  \node[kur lab] at (3.15,3.16) {$2$};
+  \node[kur lab] at (3.98,-2.74) {$3$};
+  \node[kur lab] at (-.09,-4.65) {$4$};
+  \node[kur lab] at (-4.53,-2.45) {$5$};
+  \node[kur lab] at (.68,.68) {$w$};}
+\begin{minipage}[t]{.316\linewidth}
+\centering
+\begin{tikzpicture}[kur scale]
+  \kurBounds
+  \coordinate (a) at (-4,4);
+  \coordinate (b) at (4,4);
+  \coordinate (c) at (4,-4);
+  \coordinate (d) at (-4,-4);
+  \coordinate (e) at (0,8);
+  \draw[kur border] (a)--(b)--(c)--(d)--cycle (a)--(c) (b)--(d);
+  \draw[kur border] (a)--(e)--(b);
+  \draw[kur border] (c)--(7,-4)--(7,7)--(e);
+  \draw[kur border] (d)--(-7,-4)--(-7,7)--(e);
+  \foreach \p in {a,b,c,d,e}{\node[kur dot] at (\p) {};}
+  \node[kur cross] at (0,0) {};
+  \node[kur mark] at (-2,2) {};
+  \node[kur mark] at (2,2) {};
+  \node[kur lab] at (-4.55,4.45) {$0$};
+  \node[kur lab] at (4.55,4.45) {$1$};
+  \node[kur lab] at (4.46,-4.60) {$2$};
+  \node[kur lab] at (-4.46,-4.60) {$3$};
+  \node[kur lab] at (0,8.65) {$4$};
+  \node[kur lab] at (0,.81) {$w$};
+  \node[kur lab] at (0,2.62) {$I$};
+  \node[kur lab] at (2.65,0) {$I_1$};
+  \node[kur lab] at (0,-2.56) {$J$};
+  \node[kur lab] at (-2.65,0) {$I_3$};
+  \node[kur lab] at (0,5.65) {$O_0$};
+  \node[kur lab] at (5.65,0) {$U$};
+  \node[kur lab] at (0,-5.22) {$O_2$};
+  \node[kur lab] at (-5.65,0) {$V$};
+\end{tikzpicture}
+\par\small (a) \(K_5\)
+\end{minipage}\hfill
+\begin{minipage}[t]{.316\linewidth}
+\centering
+\begin{tikzpicture}[kur scale]
+  \kurBounds
+  \kurBipartite
+  \draw[kur chord] (b)--(d) (a)--(e);
+  \kurBipartiteLabels
+  \node[kur mark] at (-2,1) {};
+  \node[kur mark] at (0,2) {};
+  \node[kur lab] at (-1.55,2.22) {$L$};
+  \node[kur lab] at (1.49,.12) {$M$};
+  \node[kur lab] at (1.38,-2.13) {$R$};
+  \node[kur lab] at (-1.08,-.78) {$N$};
+  \node[kur lab] at (.25,-5.77) {$E$};
+  \node[kur lab] at (-5.65,2.43) {$F$};
+\end{tikzpicture}
+\par\small (b) \(K_{3,3}\), Mode I
+\end{minipage}\hfill
+\begin{minipage}[t]{.316\linewidth}
+\centering
+\begin{tikzpicture}[kur scale]
+  \kurBounds
+  \kurBipartite
+  \draw[kur chord] (a)--(-3,6)--(3,6)--(c);
+  \draw[kur chord] (c)--(6.6,-2)--(3,-5)--(e);
+  \draw[kur aux] (a)--(e);
+  \kurBipartiteLabels
+  \node[kur mark] at (-2,1) {};
+  \node[kur mark] at (0,-2) {};
+  \node[kur lab] at (-1.55,2.22) {$L$};
+  \node[kur lab] at (2.32,1.07) {$M$};
+  \node[kur lab] at (1.38,-2.13) {$R$};
+  \node[kur lab] at (.55,5.02) {$O_0$};
+  \node[kur lab] at (4.87,-1.29) {$O_2$};
+  \node[kur lab] at (-1.08,-.78) {$O_4$};
+  \node[kur lab] at (-5.65,2.43) {$I_0$};
+  \node[kur lab] at (.25,-5.77) {$I_2$};
+  \node[kur lab] at (-3.06,-1.40) {$I_4$};
+\end{tikzpicture}
+\par\small (c) \(K_{3,3}\), Mode II
+\end{minipage}
+\endgroup
+\caption{Base layouts and routing regions. The point \(w\), drawn
+open, is a crossing, not a graph vertex. The two small dots indicate
+the halves that carry the marks of the crossed branches; other marks
+are omitted. In (a), \(I=I_0\), \(J=I_2\), \(U=O_1\) and \(V=O_3\).
+In (b), \(M,N\) denote the faces before the displayed chords \(13,04\)
+are inserted. In (c), \(02,24\) are actual chords and the dashed
+\(04\) is an auxiliary side in the illustrated example.}
+\label{fig:base-layouts}
+\end{figure}

@@ -1,0 +1,198 @@
+{
+  "changed": [
+    {
+      "file": "Batteries/Tactic/Lint/Frontend.lean",
+      "new_sha256": "38ad4313c139bc6c3d51bc15554688a6b93e765d844f81e60c95162483f98448",
+      "old_sha256": "3897cced3fd167a9f71d406ba1e5c96fbcb5bbb04bd6e1a9aacc8d5961a2ef8c"
+    },
+    {
+      "file": "Batteries/Tactic/OpenPrivate.lean",
+      "new_sha256": "151d1463acc1a4462c794157fcc2e391bfe041c5b61dd537151b557fc0892a0d",
+      "old_sha256": "567d88539b56dfea7b345829c50ee18d138d623770669565eafddd5fea8349e9"
+    },
+    {
+      "file": "Mathlib/Data/Ordering/Basic.lean",
+      "new_sha256": "d6b49df5496ac12ba4a9a905a0374c1e8d8fd3b8184f32a239c32c1cb71ecbff",
+      "old_sha256": "1a55f322333c7e64a68e02867b5e60aa2caf6861eccce922e8ba9d72eb105295"
+    },
+    {
+      "file": "Mathlib/Data/Sigma/Basic.lean",
+      "new_sha256": "4272b940b7f958ca0a756cb670de52bb82f6f515b555b6088f76b2acecb26132",
+      "old_sha256": "7874b7e6738c59a7f901c2d7399f6efde5e44faecaf28d67cf8c64f4167c2dc5"
+    },
+    {
+      "file": "Mathlib/LinearAlgebra/DirectSum/TensorProduct.lean",
+      "new_sha256": "11907306143547defefe4ad181888a58d682f11aaf52e67d7b009d8a7e785a01",
+      "old_sha256": "9facb7cee9648cfc0e32e99784b6b4649261a5d50ecba1a64f0967415d422296"
+    }
+  ],
+  "config": {
+    "lake-manifest.json": {
+      "content": "{\"version\": \"1.3.0\",\n \"packagesDir\": \".lake/packages\",\n \"packages\": [],\n \"name\": \"offlineMathBridge\",\n \"lakeDir\": \".lake\",\n \"fixedToolchain\": false}\n",
+      "sha256": "a7a6395777e6417976dddb1016dd117dc319750d20f82a29a5ed6dd9500d4667"
+    },
+    "lakefile.lean": {
+      "content": "import Lake\nopen Lake DSL\npackage offlineMathBridge\nlean_lib Batteries\nlean_lib Qq\nlean_lib Aesop\nlean_lib ProofWidgets\nlean_lib ImportGraph\nlean_lib LeanSearchClient\nlean_lib Plausible\nlean_lib Cli\nlean_lib Mathlib where\n  leanOptions := #[\u27e8`pp.unicode.fun, true\u27e9, \u27e8`autoImplicit, false\u27e9, \u27e8`maxSynthPendingDepth, .ofNat 3\u27e9]\n",
+      "sha256": "05a733139474eb039244d319e6e0fec3ff95ef69b9ceb263cf19594d31dffa58"
+    },
+    "lean-toolchain": {
+      "content": "leanprover/lean4:v4.37.0\n",
+      "sha256": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+    }
+  },
+  "upstream": {
+    "Aesop": {
+      "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "manifest_sha": "459ef8cfb10c1e70ded54fd9828a1dac21dde3197543e0facb9564967ebfd1ac"
+    },
+    "Batteries": {
+      "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "manifest_sha": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    "Cli": {
+      "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+      "manifest_sha": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    "ImportGraph": {
+      "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "manifest_sha": "9071170d06284b231b0de6f6e008c90cb4b4078e4a92ec3684530eaecc46866a"
+    },
+    "LeanSearchClient": {
+      "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "manifest_sha": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    "Mathlib": {
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "manifest_sha": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
+    },
+    "Plausible": {
+      "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "manifest_sha": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    "ProofWidgets": {
+      "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "manifest_sha": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    "Qq": {
+      "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "manifest_sha": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    }
+  },
+  "widgets": [
+    {
+      "file": "widget/js/RefreshComponent.js",
+      "matches_upstream_local": true,
+      "sha256": "9beb5c9fe92bdf55d622ecb9d74e8ad4d51e01dc305d33cb10ca1c6316789f36"
+    },
+    {
+      "file": "widget/js/animatedHtml.js",
+      "matches_upstream_local": true,
+      "sha256": "5a2dd5556e1ec278a1a516a0954260d73ba8e556a7cc2a0bced3fee43c876ddb"
+    },
+    {
+      "file": "widget/js/cancellable.js",
+      "matches_upstream_local": true,
+      "sha256": "01af1374e48e99dc558376dd9998a067c28f0c3309e1a38046f2540639749670"
+    },
+    {
+      "file": "widget/js/d3Graph.js",
+      "matches_upstream_local": true,
+      "sha256": "20204739883877d4ba53dee5bbe6c73b100cb6120b8bc5d44c9759d2a5f038cf"
+    },
+    {
+      "file": "widget/js/exprPresentation.js",
+      "matches_upstream_local": true,
+      "sha256": "c273723560834d73f1be4469c2210def90565489a147982e882a5b75928a8769"
+    },
+    {
+      "file": "widget/js/filterDetails.js",
+      "matches_upstream_local": true,
+      "sha256": "d5a0f80c58c0be1db7d9d2b05d21623f869d20cc12297a42d1b1109d13e989c3"
+    },
+    {
+      "file": "widget/js/forceGraphDisplay.js",
+      "matches_upstream_local": true,
+      "sha256": "20204739883877d4ba53dee5bbe6c73b100cb6120b8bc5d44c9759d2a5f038cf"
+    },
+    {
+      "file": "widget/js/goalTypePanel.js",
+      "matches_upstream_local": true,
+      "sha256": "bcdcda3b94568ce11328f3bf43846c992b852c16e850aee3b986a9cb2fccee14"
+    },
+    {
+      "file": "widget/js/graphvizDisplay.js",
+      "matches_upstream_local": true,
+      "sha256": "4adfb30d02728407aab3351e7da319fba411e10c35a42d17ab56a35485f6ae96"
+    },
+    {
+      "file": "widget/js/htmlDisplay.js",
+      "matches_upstream_local": true,
+      "sha256": "3a14e3454e065fec370942833afd1932b5ab46f9d34a7c8a499f1636c239bee8"
+    },
+    {
+      "file": "widget/js/htmlDisplayPanel.js",
+      "matches_upstream_local": true,
+      "sha256": "77405258d1bb34a22686da6261bc5f7380fd7b7727349920046de48f0c485160"
+    },
+    {
+      "file": "widget/js/index.js",
+      "matches_upstream_local": true,
+      "sha256": "e3538582e3078ac0e3de1d52201d07b963ddd223b04cbbf4bfb159ecae5d8f55"
+    },
+    {
+      "file": "widget/js/interactiveExpr.js",
+      "matches_upstream_local": true,
+      "sha256": "18c98c245d6a8d9f93125926426c5d87ec5f03a0fa597c76a7ac7a8cb253825b"
+    },
+    {
+      "file": "widget/js/interactiveSvg.js",
+      "matches_upstream_local": true,
+      "sha256": "874d4d9309572792c302470bc270bbc40a7c420d7440e6ca50757df3e8128986"
+    },
+    {
+      "file": "widget/js/makeEditLink.js",
+      "matches_upstream_local": true,
+      "sha256": "ad9b49e146566a1552956e89525ff3784660da014027d06e9e5eda6df88ceb4d"
+    },
+    {
+      "file": "widget/js/maximizable.js",
+      "matches_upstream_local": true,
+      "sha256": "a09f4735ac77628e24bc890ea90787c4c877f90c5d6c35a4144378622321733b"
+    },
+    {
+      "file": "widget/js/ofRpcMethod.js",
+      "matches_upstream_local": true,
+      "sha256": "19e76563c4a0512c3fde763c5067bd66c1c513604531c4f9b0daf1ddfdebd827"
+    },
+    {
+      "file": "widget/js/penroseCanvas.js",
+      "matches_upstream_local": true,
+      "sha256": "746775ae85eb641819b6bc53955581c9cf8103848eb0602fba23e4c3e195ba02"
+    },
+    {
+      "file": "widget/js/penroseDisplay.js",
+      "matches_upstream_local": true,
+      "sha256": "9364a664c95a5ab19e8f92920b0a43fe4e1904053e9f38a64085f4a0124d66f6"
+    },
+    {
+      "file": "widget/js/presentSelection.js",
+      "matches_upstream_local": true,
+      "sha256": "a8289c7ba246a915c5923a45cb360feb7327c8979296221dc4d79dd0c75b8b8a"
+    },
+    {
+      "file": "widget/js/rbTree.js",
+      "matches_upstream_local": true,
+      "sha256": "ee51aee0fcae0a4798f5bec4bc7eee81631bd9fa145e07876005a7d0dd7a4a57"
+    },
+    {
+      "file": "widget/js/recharts.js",
+      "matches_upstream_local": true,
+      "sha256": "25d6c73899bdada0a17d594621e4c2c81e3cced8cf960ccc99d443d26dac54b2"
+    },
+    {
+      "file": "widget/js/rubiks.js",
+      "matches_upstream_local": true,
+      "sha256": "535cb176309bf6aef521494e088b3be39b9c953033f5c4aea88218650d32fdb0"
+    }
+  ]
+}

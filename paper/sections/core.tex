@@ -1,0 +1,1666 @@
+\section{Base subdivision and external parts}\label{sec:setup}
+
+The planar case is immediate. Otherwise choose a subdivision \(X\)
+of \(K_5\) if any exists, and a subdivision of \(K_{3,3}\) otherwise.
+The prototype vertices of \(X\) are its nodes, and its paths
+representing prototype edges are branches. The other vertices
+on branches are marks. If a pair of adjacent nodes in the
+prototype is joined by an actual edge, we can take that edge
+as the corresponding branch. This does not change the nodes
+and does not affect the internal disjointness of the remaining branches.
+
+The external parts of \(G\) are the components of \(G-V(X)\)
+together with all their incident edges to \(X\), and individual edges
+outside \(X\) with both ends on \(X\).
+The edges of the former kind with one end on \(X\) are their legs;
+their ends on \(X\) are terminals. A singleton external edge has
+both ends as terminals. When \(X\) is of type \(K_{3,3}\), the
+singleton parts connecting two nodes of the same prototype
+class are treated separately and called chords. There is no
+other singleton part whose terminals are both nodes, by the
+choice of branch paths. A nonsingleton part has at least three
+terminals, since fewer would give a cut of size at most two.
+The graph formed by the part and an auxiliary clique on its
+terminals is simple and \(3\)-connected: after removing at most
+two vertices, every surviving interior vertex can reach a surviving
+terminal by following a path in \(G\) up to its first contact with \(X\).
+The clique joins those terminals. It will not be used in any witness.
+
+A part with at least one mark is mixed; a part with only nodes as
+terminals, other than the chords, is nodal.
+Order the branch intervals arbitrarily and the marks monotonely on
+each, with all nodes after the marks. A mixed part is anchored at its
+first terminal in this total order. A nodal part has an anchor node
+chosen by the rules below. A nonsingleton part is represented by
+a fixed spanning tree of its interior, an anchor leg \(\ell_0\),
+and the remaining edges. A \emph{thread} is an edge of the part
+that is a leg to a nonanchor terminal, drawn as an arc from the
+anchor neighborhood to that terminal. Its \emph{standard path}
+\(P_e\) is the two legs \(\ell_0,e\) and the tree path joining
+their interior ends. The thread of a singleton part is that edge
+itself and \(P_e=e\). The thread is a single physical edge \(e\),
+not the whole standard path; this distinction is needed for weights.
+
+\section{Quadratic data from paths in one part}\label{sec:quadratic}
+
+Let \(U\) be a connected nonempty simple graph and \(R\) a
+disjoint set of at least three terminals. Edges between \(U\) and
+\(R\) are called legs; their sets at \(c\in R\) are \(L_c\), with
+\(m_c=|L_c|\), and \(L=\bigcup_c L_c\).
+Assume \(\Omega=U\cup L\cup K_R\) is simple and \(3\)-connected.
+The clique is used only for this connectivity hypothesis.
+Identify the terminals to a vertex \(z\) and discard the clique,
+obtaining a loopless multigraph \(J\). Its binary cycle space is
+\(Z\subseteq\mathbb F_2^{E(J)}\), with \(b=\dim Z\).
+An admissible path in \(U\cup L\) joins distinct terminals and has
+all its internal vertices in \(U\). We write \(p\) for its edge-indicator in \(J\);
+this belongs to \(Z\), including the case of two parallel legs
+at a common interior vertex.
+
+\begin{lemma}[Quadratic path span]\label{lem:quadratic}
+The binary linear span of \(pp^{\top}\), over admissible
+paths \(p\), is
+\[
+ \left\{A=A^{\top}:\ \operatorname{im}A\subseteq Z,\
+             A_{\ell\ell'}=0
+             \text{ for distinct }\ell,\ell'\in L_c,\ c\in R\right\}.
+ \tag{Q}\label{eq:quadspan}
+\]
+Its dimension is \(\binom{b+1}{2}-\sum_c\binom{m_c}{2}\).
+Here \(pp^{\top}\) denotes a matrix including its diagonal,
+not a square of a polynomial in characteristic two.
+\end{lemma}
+
+We first give the two linear facts needed for its proof.
+In a \(2\)-connected graph the simple cycles containing a
+specified edge span the binary cycle space, with two-edge cycles
+allowed for parallel edges. One proof starts from a cycle through
+the edge and adds open ears, then missing edges, preserving
+\(2\)-connectivity. There is a cycle through the specified edge
+and the entire new ear: subdivide the edge and one ear edge
+and use the fact that two vertices of a \(2\)-connected graph
+lie on a common cycle. This adds an independent cycle
+coordinate at each ear. In particular any two edges of a
+\(2\)-connected graph occur on a common cycle. For a bridge
+block, the only path between the two block vertices is the bridge.
+
+\begin{lemma}[A prescribed coordinate]\label{lem:linear}
+For \(f\in E(U)\), the admissible paths containing \(f\) span \(Z\).
+For a leg \(\ell\in L_c\), the paths containing \(\ell\) span
+the subspace of \(Z\) vanishing on \(L_c\setminus\{\ell\}\).
+\end{lemma}
+
+\begin{proof}
+For the second assertion delete the other legs at \(c\).
+The resulting graph after identification is \(2\)-connected:
+deletion of \(z\) leaves \(U\), while after deletion of any
+interior vertex the remaining vertices connect to the remaining
+legs by connectivity of \(\Omega\) after deleting that vertex
+and \(c\). In the case of one interior vertex we use the
+parallel-edge convention above. Its cycles through \(\ell\)
+are exactly the prescribed admissible paths, so the cycle
+span fact proves the assertion.
+
+For the first assertion take the block \(T\) of \(f\) in \(U\),
+with bridges treated as blocks. For each block \(D\), each
+component of \(U-E(D)\) meets exactly one vertex of \(D\):
+an ear outside \(D\) with two different ends on it would
+extend that block or bypass the bridge. Call this vertex
+the entrance of any leg in that component.
+Two legs with different labels and different entrances into
+\(T\) occur on a path through \(f\). Join them to their
+entrances outside \(T\), then use a path between the two
+entrances through \(f\); in a nonbridge block this follows
+by adding a temporary edge between the entrances and taking
+a common cycle.
+
+The graph of compatible pairs of legs (different labels and
+different \(T\)-entrances) is connected. If a leg labelled \(c\)
+with entrance \(a\) were isolated, deleting \(a,c\) in \(\Omega\)
+would separate the remainder of \(T\) from the clique.
+If there were two components, choose a compatible pair
+\((c,a),(d,b)\) in one. All legs outside it must be of types
+\((c,b),(d,a)\), and a compatible pair in a second component
+uses both types. Applying the same argument to that pair
+shows that all labels are \(c,d\); deleting them would
+disconnect \(U\) from the clique. Both contradict the
+connectivity hypothesis. Thus the projections of paths
+through \(f\) span the even-parity space on the legs, which
+is the projection of \(Z\).
+The kernel of that projection is the direct sum of the
+cycle spaces of the blocks of \(U\).
+
+To span the part of the kernel on \(T\), take a cycle \(C\)
+in \(T\) containing \(f\). By \(3\)-connectivity and Menger's
+theorem there are three mutually disjoint \(C\)--\(R\) paths
+with distinct ends on both sets. Trim them to have no other
+vertex on either set. For each pair join the two paths by
+the arc of \(C\) containing \(f\). The three resulting
+admissible paths sum to \(C\): the outside arms appear twice,
+and each interval of \(C\) between contacts appears an odd
+number of times. Cycles through \(f\) span \(Z(T)\).
+
+For another nonbridge block \(D\), let \(q\) be its entrance
+toward \(T\) and let \(a\) be the entrance into \(T\) from \(D\).
+In the block tree there is an exit from some \(r\ne q\) of \(D\)
+to a label \(c\), or deleting \(q\) would cut the rest of \(D\)
+off from the clique. On the other side at least two distinct
+labels have \(T\)-entrances different from \(a\), or deleting
+\(a\) and the only such label would separate the rest of \(T\).
+Choose one of those labels \(d\ne c\). From \(q\) proceed in the
+block tree toward \(T\), then from \(a\) along a path in \(T\)
+through \(f\) to the entrance of the chosen \(d\)-leg, and out to \(d\).
+From \(r\) proceed out to \(c\) on the other side of \(D\).
+These two fixed approaches are disjoint and avoid the interior of
+\(D\). Inserting any simple \(q\)--\(r\) path in \(D\) gives an
+admissible path containing \(f\). The differences of these paths
+span \(Z(D)\): add a temporary \(qr\)-edge in \(D\), use the cycle
+span through it, and cancel it by pairing the summands in any
+cycle vector with zero coordinate there. This spans the kernel and
+proves the first assertion.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:quadratic}]
+All path matrices satisfy \eqref{eq:quadspan}. If \(M\) is a
+matrix whose columns are a basis of \(Z\), the symmetric
+matrices with image in \(Z\) are precisely
+\(M B M^{\top}\) with \(B\) symmetric. Hence their dimension
+is \(\binom{b+1}{2}\). The required zero coordinates are independent:
+for each two distinct legs at the same terminal, use their
+union with a path connecting their ends in \(U\) to get a
+cycle vector with no other legs. Its matrix has the single
+specified entry among the prohibited coordinates. It remains
+to prove the matching lower bound on the span.
+
+Build \(\Omega\) by progressively enlarging a subdivision of a
+simple \(3\)-connected graph, with the entire clique \(K_R\)
+present as actual edges and connected nonempty old interior.
+For the start, take three arms from one vertex of \(U\)
+to distinct labels, pairwise disjoint except at that root, and
+adjoin the clique. The existence of the arms is
+Menger's theorem, and the prototype is a clique with a tripod.
+On the folded part initially \(b=2\), and the three paths
+give independent matrices in the three coordinates for
+pairs of legs.
+
+If the current subdivision has an interior point of a branch
+with ends \(u,v\), use connectivity after deleting \(u,v\) to find
+an ear from an interior point of the branch to a point of the
+subdivision strictly outside the branch. Trim the path at the last
+exit from the branch and first other contact. If there are no
+interior points of branches, add a missing edge between old
+vertices if possible. Otherwise take a component outside the
+subdivision, choose three of its contacts including an interior
+one, and add a tripod through that component. It has at least
+three contacts by \(3\)-connectivity; it has an interior contact
+by connectedness of the final \(U\). These steps preserve
+connectedness of the interior. Each new prototype is simple and
+\(3\)-connected. For the ear step, if both new branch points are
+deleted, at most two old edges are removed; if one new point
+and an old vertex are deleted, at most one old edge and one
+old vertex are removed, and the other new point retains an old
+neighbor. If only old vertices are deleted, any new point
+losing both old neighbors is connected by the ear to a point
+with a surviving old neighbor, because its other end is on a
+different branch or is not one of the removed old ends.
+The tripod step adds a vertex adjacent to three distinct old
+ones and immediately preserves \(3\)-connectivity. The number
+of actual edges used increases until all of \(\Omega\) is built.
+
+Subdividing old edges duplicates coordinates in their path
+vectors and preserves the old rank; old matrices vanish on
+coordinates involving wholly new edges. An added ear with new
+prototype edge \(f\) changes \(b\) to \(b+1\).
+The \(f\)-row of a new path matrix is that path vector or zero.
+By Lemma~\ref{lem:linear} the rank increase is at least \(b+1\)
+if \(f\) is interior, or \(b+1-m_c\) if it is incident with a
+label \(c\) having \(m_c\) old legs. In the latter calculation
+remove the other legs of that label; connectivity is preserved
+and each removed edge subtracts one cycle coordinate.
+This is the required increase.
+
+For a new tripod name its edges \(1,2,3\) and the old endpoints
+\(u_1,u_2,u_3\). For each pair \(ij\) let \(S_{ij}\subseteq Z\)
+be the span of the differences of the old edge-indicators of
+paths using those two new edges. Such paths exist for all three
+pairs, by the constructions below.
+Their projections in the new edge coordinates are \(e_i+e_j\).
+The three individual new off-diagonal entries separate one
+representative of each pair. The differences of the matrices
+within pair \(ij\) vanish on those entries and span
+\((e_i+e_j)S_{ij}^{\top}\) in the new-by-old block.
+The relation between the three vectors \(e_i+e_j\) is just their
+sum, so the total increment is at least
+\[
+       3+\sum_{i<j}\dim S_{ij}
+           -\dim(S_{12}\cap S_{13}\cap S_{23}).    \tag{1}\label{eq:tripod}
+\]
+For two interior endpoints \(u,v\), replace the two-edge route
+temporarily by the edge \(uv\). If it already exists, use the
+paths through it and then replace it by the new two-edge route.
+Their differences span the kernel of its coordinate on old \(Z\)
+by Lemma~\ref{lem:linear}: a representation of a vector with
+zero coordinate there uses an even number of coordinate-one
+paths, and they can be paired. A simple path using the new route
+cannot also use \(uv\). If no \(uv\) exists, temporarily adding
+it gives \(S_{ij}=Z\) by the same reasoning.
+For one interior endpoint and a terminal \(c\), the same
+argument with a leg, existing or temporary, gives
+\(S_{ij}=Z_c=\{x\in Z:x|_{L_c}=0\}\), of dimension \(b-m_c\).
+The remaining legs still connect \(U\) to \(z\).
+For two distinct terminal endpoints there is just the path
+through the two new legs, so \(S_{ij}=0\).
+
+For three interior endpoints, let \(s\) be the number of old
+edges between them. The sum of the three dimensions is \(3b-s\),
+and the intersection has dimension \(b-s\).
+Indeed the deletion of any subset of these triangle edges
+cannot disconnect \(J\): it would cut at most two edges
+of a triangle across a partition, whereas any cut of \(J\)
+lifts to a cut of \(\Omega\) with the clique on one side,
+so \(J\) is \(3\)-edge-connected.
+For two interior endpoints and one terminal \(c\), put \(s=0\)
+or \(1\) according as the edge between the interior endpoints
+is absent or present. The summed dimensions are \(3b-2m_c-s\)
+and the intersection has dimension \(b-m_c-s\).
+This time connectivity after removal follows by deleting \(c\)
+from \(\Omega\), which leaves a \(2\)-connected graph, then
+deleting at most one interior edge and identifying the other
+terminals. For one interior endpoint and two terminals \(c,d\),
+the sum is \(2b-m_c-m_d\) and the intersection is zero.
+Thus \eqref{eq:tripod} gives \(2b+3\) minus the old leg count
+of every terminal receiving one new leg. This equals the
+required increment of the dimension formula because \(b\) grows
+by two. Three terminal endpoints were excluded in the
+construction. Induction proves the claim.
+\end{proof}
+
+\begin{corollary}[Disjoint assignment of path requests]\label{cor:requests}
+Fix a spanning tree \(T\) of \(U\) and an anchor leg \(\ell_0\)
+at \(t\). Put \(D=E(U)\setminus E(T)\) and
+\(C=D\sqcup(L\setminus\{\ell_0\})\).
+The following requests can all be assigned distinct admissible paths:
+\begin{enumerate}
+\item each unordered pair of distinct edges of \(C\) other than two
+legs with the same label, requesting a path containing both;
+\item each edge of \(D\sqcup(L\setminus L_t)\), requesting a path
+containing it.
+\end{enumerate}
+For a singleton request \(e\in L\setminus L_t\), the path may
+be prescribed to be the tree path \(P_e\) with legs \(\ell_0,e\).
+\end{corollary}
+
+\begin{proof}
+The coordinates on \(C\) freely parametrize \(Z\) by the spanning
+tree \(T+\ell_0\) in \(J\).
+In the symmetric forms in those coordinates the prohibited
+off-diagonal entries are exactly the pairs of free legs within a
+label. The prohibition involving \(\ell_0\) and a return leg
+\(e\in L_t\setminus\{\ell_0\}\) assigns the diagonal entry \(ee\)
+from the other entries of its column. This follows from
+\(x_{\ell_0}=\sum_{\ell\in L\setminus\{\ell_0\}}x_\ell\) on \(Z\).
+Thus the pair and singleton request coordinates are free.
+By Lemma~\ref{lem:quadratic} the matrix whose rows are their readings
+on admissible path matrices has full column rank.
+A nonzero term of an invertible square minor assigns different
+path rows to the different requests, with entry \(1\) meaning the
+required edges are present. The rows for \(P_e\) are distinct
+coordinate vectors on the singleton requests, so all of them may
+be included in the minor and force their assigned columns.
+\end{proof}
+
+\section{One drawing with controlled corridor crossings}\label{sec:routing}
+
+\subsection{Disks, port orders, and common corridors}
+
+Draw \(X\) with one crossing as specified below. In the
+planarization of this drawing the crossing is an auxiliary vertex
+\(w\), never a vertex of \(G\). A face of the planarization is
+treated as a disk. We place all marks of a branch in their
+actual order on one short interval of one nonsingular segment,
+and assign them an incident face. Transitions between neighboring
+faces use narrow corridors, each through a single physical edge
+of \(X\), or through a stated chord. All corridors and node
+sectors are disjoint from mark intervals and the old crossing.
+In particular a carrier label such as \(02\) denotes a branch;
+each corridor crosses a particular physical edge of the specified
+segment of that branch.
+
+At the anchor of a part, draw the chosen tree with its anchor leg
+and short stubs for all other incident edges in a thin closed
+neighborhood, attached to the anchor sector. It is a disk
+because the protected subgraph is a tree. When several parts share an anchor, first reserve one small
+vertex cap there and give the parts separate ordered sectors
+of the cap. The attached tree neighborhoods are disjoint outside
+this cap; the anchor legs enter their sectors without crossing.
+Removing the caps and attached neighborhoods makes notches on the
+disk boundary and leaves a disk. Each notch has one block of slots
+in the order of its existing tree stubs; those exit orders are not
+shuffled.
+The remaining non-tree interior edges have two slots in their own
+block, and the other legs at the anchor run back to nearby slots
+there. Order these returns in reverse order of their notch exits
+so they do not cross each other. A leg to a nonanchor terminal
+uses one slot at its own block and one reserved arrival slot at
+its target. A singleton part simply uses a departure slot at its
+anchor. Slots used by different arc ends are distinct even at a
+common vertex; their short stubs attach in a small sector to that
+vertex, with no crossings. The anchor trees and protected stubs
+thus never cross. No arc with both slots in one own block meets
+an arc of another part: those other arcs have no port inside it.
+
+The lists below give all thread itineraries. At a dual corridor
+choose an order for the passing arcs and make parallel tracks.
+For these orders and fixed terminal slot intervals, identify each disk
+with a round disk and draw its arc pieces as chords. Choose the
+endpoints generically in their disjoint intervals so that no
+three chords meet in their interiors. Two pieces meet once
+precisely when their endpoint slots alternate. The corridor
+can join its ordered slots by parallel tracks regardless of
+the exact endpoint coordinates.
+There are finitely many corridor orders. Among them minimize the
+total unweighted number of arc intersections in the disks.
+
+We use the following common-chain property. If two itineraries
+share a connected chain of disks and corridors, traversed in the
+same or opposite orders, their arcs meet at most once in the
+minimizer. If they met in two disks, transpose the two track labels
+in each corridor of the intervening shared chain.
+Intermediate disks have exactly the same unlabeled chord pairs.
+In either endpoint disk just one endpoint per chord is
+reassigned, so a crossing of opposite pairs of the four
+alternating slots is replaced by a pairing of adjacent slots.
+To count the effect on a third chord, mark each of the four
+slots by whether it lies in one chosen open boundary interval
+between that chord's endpoints. A pair meets the third chord
+precisely when its marks differ. There are at most two cyclic
+transitions among the four bits, since the distinguishing
+interval is connected. If zero or all four slots are marked,
+both pairings contribute zero. If one or three are marked,
+both contribute one. If two are marked, they are consecutive:
+the old pairing contributes two and the new one at most two.
+Thus each endpoint disk loses the mutual crossing and no
+third-arc count increases. The swapped tracks have the same
+corridor words and all frozen terminal slot orders are
+unchanged. This contradicts minimality. The union of copies of the shared disks, joined by their corridor
+strips, is a disk with the four relevant slots on its boundary.
+Thus the parity of intersections is decided by alternation.
+This parity therefore decides whether they meet.
+
+Except for the specified cube choices below, itineraries are
+shortest paths in a finite face graph, with primary length one
+per edge and secondary lengths chosen as distinct powers of two
+consistent with the strict order constraints given below.
+For each fixed source, distinct simple paths have distinct edge
+sets and hence distinct secondary lengths, even with multiple
+candidate destination faces. Subpaths are the unique shortest
+ones between their endpoints; suffixes to a destination face
+set have the same property. Replacing a subpath or suffix by a
+better one (and deleting loops if any) would contradict its
+minimality. Two itineraries consequently have one common chain
+or none. At a target node, decide the route by minimizing over
+all faces incident to that node, not by fixing a target face in
+advance.
+
+For a fixed mark \(t\), the paths from its assigned face to
+other marks form a tree. Add one placeholder leaf for each distinct
+goal in its known boundary slot interval, including node goals;
+this does not presuppose the later order of actual arrivals within
+that interval. Regard this tree alone with its ribbon order in the
+disks and corridors. Its contour gives an order \(\prec_t\) of targets
+that would make the threads noncrossing. Orient the contour and the
+actual slot reading at \(t\) together, so larger marks on its branch
+are the initial interval in increasing global branch order and
+smaller marks are the final interval. Every other branch's mark
+interval is contiguous.
+This is because no foreign corridor or mark interval enters
+one of the selected intervals. Similarly the shortest suffixes
+to a fixed destination form a tree in each final node sector,
+giving a noncrossing order for all its arrivals.
+
+At a mark \(t\), order departure blocks by their first target
+in \(\prec_t\); choose one support leg to that first target
+for each nonsingleton departing part. Order incoming groups
+by the actual source, in the same \(\prec_t\), and merge the
+two orders. Incoming sources are globally earlier than \(t\),
+and departure keys globally later, so the two kinds of key
+never coincide. Keep the order of the departures within each
+notch fixed, and set the order of arrivals from the same
+source to be compatible with that order. This depends on the
+chosen departures, not on other incoming orders. Ties within
+one kind may be resolved in an arbitrary fixed order consistent
+with the same-source requirement. At a node use the suffix
+orders for arrivals; place its departure blocks in the
+allowed sector between extreme groups of local arrivals, as
+specified below when their position matters.
+Arrivals at the same target in different final face sectors have
+no common face by suffix uniqueness; within one sector their
+order gives even parity. Thus they never meet. Two same-oriented
+threads with the same two terminals
+also have even parity. Opposite orientations between nodes
+are not claimed to have this property. Within an own block
+the incoming target order implies no crossing of two legs to
+the same terminal. Local arcs with both endpoints on an
+interval of a branch never meet another local arc on that
+branch with a strictly nested interval.
+
+For two crossing threads with a common mark \(t\), distinct
+other endpoints \(u,v\), and the \(u\)-thread first in slot
+order at \(t\), exact parity gives
+\[
+           x\preceq_t v\prec_t u,                       \tag{2}\label{eq:inv}
+\]
+where the first thread is outgoing and \(x\) is its block's
+first target. Indeed the slots are inverted relative to
+the contour order; the first key is no later than the second
+key and the second key is no later than \(v\). The first key
+cannot equal \(u\), so the first thread is outgoing and its
+key is its support target \(x\).
+These claims concern the single minimizing drawing, because
+they restrict the fixed terminal slots and the itinerary, not
+the corridor orders chosen in the minimization.
+
+\subsection{Cube routes for \texorpdfstring{\(K_5\)}{K5}}\label{sec:cube}
+
+Place \(0,1,2,3\) in cyclic order, draw \(02,13\) inside with
+one crossing \(w\), and join \(4\) to the four nodes outside.
+Write \(I_i=(w,i,i+1)\), \(O_i=(4,i,i+1)\) with \(i\bmod 4\).
+The planarization is an octahedron; the dual is a cube.
+The mark faces are
+\[
+ I=I_0:\ 01,02,13;\qquad J=I_2:\ 23;\qquad
+ U=O_1:\ 12,14,24;\qquad V=O_3:\ 03,04,34 .
+\]
+On \(02,13\) put the marks on \(0w,1w\), respectively.
+The corridors from \(I_0\) across \(w0,w1\) are before all
+marks when read from \(w\). For each nodal anchor use one fixed
+incident face among \(I,J,U,V\) for all its departures.
+Any missing node is reached in one step by replacing its
+opposite octahedral vertex. The positive-cost node destinations
+are listed with their crossed branch:
+\[
+\begin{array}{c|l}
+ I & 2:13,\ 3:02,\ 4:01\\
+ J & 0:13,\ 1:02,\ 4:23\\
+ U & 0:14,\ 3:24\\
+ V & 1:04,\ 2:34
+\end{array}                                                     \tag{3}\label{eq:knodes}
+\]
+Distinct mark faces are at dual distance two; choose the
+middle face as follows:
+\[
+\begin{array}{c|l}
+ I,J&I_1\\
+ I,U&I_1\text{ for a mark on }12,\quad O_0\text{ otherwise}\\
+ I,V&I_3\text{ for a mark on }03,\quad O_0\text{ otherwise}\\
+ J,U;\ J,V&O_2\\
+ U,V&O_0
+\end{array}                                                     \tag{4}\label{eq:kroute}
+\]
+Use the same choice in either direction between marks. Within
+one face use no transition.
+
+The four designated faces are one parity class of the cube.
+Only routes with identical two even end faces and different
+odd middle faces can have disconnected intersection in the
+face graph. These are precisely the split choices \(I,U\) or
+\(I,V\) in \eqref{eq:kroute}. In \(U\), the exceptional
+\(I_1\)-route connects a corridor through side \(12\) to a
+mark on that same side. Its two local slots cannot alternate
+with those of the \(O_0\)-route, which are on sides \(14,24\);
+this holds for every corridor order. Similarly for side
+\(03\) in \(V\). Thus the split pair meets at most once,
+in the single remaining common disk \(I\).
+For a contour rooted at a mark in \(I\), use separate
+conceptual terminal disks for each of the two ways to reach
+\(U\) or \(V\), assigning an entire carrier interval to one
+copy. The even terminal faces are never transit faces.
+Then the resulting contour has the claimed contiguous mark
+intervals. The preceding nonalternation in the actual disk
+makes this contour valid for the inversion test in
+\eqref{eq:inv}. Contours at other marks need no copies; their
+middle-face choice to \(I\) is already fixed by their own
+carrier. Node leaves in these contours use the zero- or
+one-step routes in \eqref{eq:knodes}.
+
+\subsection{Bipartite routes and the two chord regimes}\label{sec:biproutes}
+
+Now \(X\) is of type \(K_{3,3}\) and \(G\) contains no
+subdivision of \(K_5\). Use classes \(A_0=\{0,2,4\}\) and
+\(D_0=\{1,3,5\}\).
+Draw the hexagonal rim \(012345\), cross \(03\) and \(14\)
+inside at \(w\), and draw \(25\) outside. The initial faces are
+\[
+ L=0w1,\quad M=1w32,\quad R=3w4,\quad N=4w05,\quad
+ E=2345,\quad F=5012 .
+\]
+We write cycles of boundary labels without separators.
+Figure~\ref{fig:base-layouts} shows these layouts and the
+preceding cube layout.
+
+\input{base-layouts}
+A nodal part of type \(S\) has all three terminals in one
+class. A type \(T\) part has terminals in both classes.
+Choose the same anchor for all \(S\) parts on a given class;
+for a \(T\) part with a unique terminal in one class, that
+terminal is its anchor. Otherwise choose any anchor.
+All parts at a given node use the same starting face there.
+
+\paragraph{Mode I: at most one chord in each class.}
+Relabel so any present chords are \(13,04\); place them in
+\(M,N\), respectively, with no crossings. For the route
+metric use the original six faces as if these chords were absent.
+Assign carriers
+\[
+ F:01,12,05,\qquad E:23,34,45,25,\qquad L:03,14.
+\]
+Use \(0w\) for the \(03\) marks and \(1w\) for the \(14\) marks.
+The \(LM,LN\) corridors on \(1w,0w\) are before all marks from \(w\).
+At nodes \(0,1,5\) start in \(F\), and at \(2,3,4\) in \(E\).
+Give \(LF,FE\) the two smallest secondary prices, with their sum
+below any other. Mark-to-mark routes follow the chain \(L,F,E\).
+For the missing node targets, the destination faces are
+\[
+\begin{array}{c|l}
+ F & 3,4:E\\
+ E & 0,1:F\\
+ L & 2,5:F;\quad 3:M;\quad 4:N .
+\end{array}
+\]
+Thus \(M,N\) are used solely at the ends, for the thread pieces
+from \(1w\) to \(3\) in triangle \(1w3\), and from \(0w\) to
+\(4\) in triangle \(0w4\). The chords lie on their other sides,
+and no track order can introduce a crossing with them.
+Every route to a node crosses at most one old branch, not
+incident with that node. The only two-transition mark-to-mark
+route is \(L,F,E\) across \(01,25\).
+
+\paragraph{Mode II: two or three chords in one class.}
+Relabel that class as \(A_0\). No exterior path can connect
+two distinct nodes of \(D_0\): if it did, take those two nodes
+and \(A_0\) as five branch vertices, use the six old cross
+branches and the new path between the two nodes, and complete
+the two chords in \(A_0\) to a triangle via the third node of
+\(D_0\). This would be a \(K_5\) subdivision, contrary to choice
+of \(X\). This observation is also the chord configuration
+in Lemma~7(ii) of \cite{cht}. In particular all \(S\) parts
+are on \(A_0\) and every \(T\) part has its only \(D_0\) terminal
+as anchor.
+
+Draw a triangle with sides \(02,24,40\) inside the old
+\(F,E,N\), respectively. A missing side is an auxiliary curve
+used only to define rooms and is erased at the end.
+The interior faces are \(I_0=025,I_2=245,I_4=405\);
+the outer faces are \(L,M,R,O_0=012,O_2=234,O_4=40w\).
+The outer dual edges are
+\[
+ LO_0,MO_0,MO_2,RO_2,RO_4,LO_4,LM,MR .
+\]
+The three inner faces are pairwise adjacent, and the triangle
+side at \(I_i\) gives the corridor \(I_iO_i\).
+The mark carriers are
+\[
+ L:01,03;\qquad M:21,23;\qquad R:41,43;\qquad
+ I_0:05,25;\qquad I_2:45.                                    \tag{5}\label{eq:j6}
+\]
+In this mode put \(03,14=41\) marks on \(0w,4w\), respectively.
+Thus \(03\) stays on \(0w\) and \(14\) moves from \(1w\) to \(4w\).
+Put the \(LO_4,RO_4\) corridors on \(0w,4w\) before the marks
+from \(w\). The sides \(1w,3w\) used by \(LM,MR\) have no marks.
+Start \(S\) at \(2\) in \(I_0\), \(T\) at \(1,3\) in \(M\)
+or at \(5\) in \(I_0\). All threads of nodal parts have target in \(A_0\); mixed
+parts may target \(D_0\).
+Use \(LM,MR\) as the cheapest two secondary edges and make
+\(I_0I_2\) dearer than the sum of all the others.
+
+The following table gives the possible nontrivial node
+transitions, as pairs (old branch, triangle side); a dash means
+there is no crossing of that kind. It is a containing list:
+the strict secondary prices may remove some of its alternatives.
+\[
+\begin{array}{c|l}
+ L&2,3:(14,-);\quad4:(03,-);\quad5:(01,02)\ \text{or }(03,40)\\
+ R&2,1:(03,-);\quad0:(14,-);\quad5:(34,24)\ \text{or }(14,40)\\
+ M&0:(14,-);\quad4:(03,-);\quad5:(12,02)\ \text{or }(23,24)\\
+ I_0&4:(25,-)\ \text{or }(05,-);\quad1:(-,02);\quad3:(12,02)\\
+ I_2&0:(25,-)\ \text{or }(45,-);\quad3:(-,24);\quad1:(23,24).
+\end{array}                                                       \tag{6}\label{eq:j7}
+\]
+In particular \(I_0\) to \(3\) uses \(I_0,O_0,M\) instead
+of passing \(I_0I_2\), and \(I_2\) to \(1\) uses \(I_2,O_2,M\).
+The alternatives \(I_0\) to \(4\) via \(I_2\), and \(I_2\) to \(0\)
+via \(I_0\), cannot minimize with these secondary prices, but
+are harmless in the containing list.
+Before secondary tie-breaking, the primary-shortest mark-to-mark
+routes with two old-branch crossings give the following unordered pairs
+of crossed branches. The faces in parentheses specify the route.
+\[
+\begin{array}{c|l}
+ L,R &14,03\quad(\text{via }M\text{ or }O_4)\\
+ I_0,R &25,34\ (I_2,O_2);\quad05,14\ (I_4,O_4);
+                        \quad12,03\ (O_0,M)\\
+ I_2,L &25,01\ (I_0,O_0);\quad45,03\ (I_4,O_4);
+                        \quad23,14\ (O_2,M).
+\end{array}                                                       \tag{7}\label{eq:j8}
+\]
+Inevitably the two old carrier labels are different.
+No nodal thread crosses the triangle.
+For a route crossing it, read its chosen path from the end
+whose \(A_0\) branch endpoint lies on the crossed side, if
+necessary reversing its direction. Then the start is a mark on
+\(ab\) and the other end is a node \(d\) or a mark on a
+branch at \(d\), where \(a\in A_0,\ b,d\in D_0,\ b\ne d\).
+The actual crossed side \(aj\) is incident with \(a\).
+Indeed for a node target this follows from \eqref{eq:j7} and
+\eqref{eq:j6}; for two marks either the first side is its inner
+side \(02\) or \(24\), incident with the inner carrier's
+\(A_0\) end, or \eqref{eq:j8} exits toward \(R\) via \(24,40\)
+at \(4\), or toward \(L\) via \(02,40\) at \(0\).
+All such routes use at most one triangle crossing: routes between
+the same sides stay there; the longest routes have three steps
+and the three boundary dual edges are pairwise vertex-disjoint.
+The tables follow by tracing the listed dual adjacencies: for node
+destinations use the shortest route to any incident face, and for
+marks the shortest route to the designated face.
+The comparison of the two possible length-two paths to \(3\) or \(1\)
+uses the prescribed expensive edge \(I_0I_2\); other ties are
+covered by the containing entries.
+
+\subsection{Two forbidden bipartite meetings}\label{sec:forbidden}
+
+Two configurations have zero intersections, not merely zero
+charge. With \(a,c\) in one class and \(b\) in the other, these
+are
+\begin{enumerate}
+\item the pair \(p\to a,\ q\to b\) with marks \(p\in cb,q\in ab\),
+and \(a\ne c\);
+\item \(p\to a,\ a\to b\) with a mark \(p\in ab\), where
+\(a\to b\) belongs to a nodal \(T\) part whose only terminal
+in the class of \(a\) is \(a\).
+\end{enumerate}
+If the local arrival travels toward the near end or along an
+uncrossed branch, its disk segment isolates only the interval of
+that same side toward the corner. No unrelated mark lies in it.
+A potentially interfering corridor through the same uncrossed
+side cannot be used to reach a node already in both of its
+incident faces; on crossed branches the corridors before the
+mark interval have the same protective effect.
+Place the node's outgoing slots outside the intervals cut off
+by the extremal zero-length arrivals, by inserting them between
+the two end groups. The contour order makes those groups extreme:
+on the final side the intervening interval has only same-branch
+marks, and there is no final corridor through a side already
+incident with the target. Thus there is no alternation in
+either forbidden configuration.
+
+For far ends in Mode I the relevant local arrivals are
+\(03\) marks to \(3\) via \(L,M\), and \(14\) marks to \(4\)
+via \(L,N\). In the first forbidden configuration their competitors
+originate on \(23,43\) and go to \(0\), or on \(34,54\) and go to
+\(1\), respectively. In the second the departures are \(3\to0\)
+or \(4\to1\). Their routes are \(E,F\), so there are no common
+rooms.
+
+For far \(3\) in Mode II, let \(Q:q\to3\), \(q\) on \(0w\);
+it uses \(L,M\). The other route of the first configuration
+starts at \(p\in23\) or \(p\in43\) and goes to \(0\).
+In the former case the common disk through \(L,M\) has the
+four-slot order \(0,p,3,q\), nonalternating. In the latter the
+competitor uses \(R,O_4\), which is disjoint.
+For the second configuration, the zero-length arrivals from
+\(23\) at \(3\) are extreme on the \(32\) side of \(M\).
+The arrivals \(Q\) from \(0w\) are the opposite extreme:
+there are no marks on \(3w\); a route to \(3\) cannot use \(MR\)
+because \(M,R\) both contain its target; and only arrivals
+from \(L\) use \(ML\), with the \(0w\) interval first when
+read from \(w\) through \(w0\), then the \(01\) interval.
+Insert all departures between the two entire extreme groups,
+without reordering any arrivals. In the two-room disk the
+relative order is then \(0,\mathrm{out},\mathrm{in},q\), where
+the two slots at \(3\) belong to \(3\to0\) and \(Q\),
+respectively. This is nonalternating.
+Reflect the argument at far \(1\), exchanging \(0,4\) and \(3,1\).
+It constrains a different node, so the two insertions do not conflict.
+All these assignments precede the common minimization and never
+change mark contour orders.
+
+
+\section{Replacing branches and paying one-part crossings}\label{sec:one}
+
+In the following rules a branch named in a construction is
+used with all its physical edges unless an interval of it is
+specified. Interior degree-two vertices can be suppressed when
+checking the prototype; expanding them restores the indicated
+edge sets. An outside path means a path whose edges and interior
+avoid \(X\).
+
+\subsection{Single paths in the \texorpdfstring{\(K_5\)}{K5} base}\label{sec:k5single}
+
+We use four rules, with arbitrary relabeling of the nodes.
+\begin{description}
+\item[(L)] If both ends lie on one branch, replace the interval
+between them by the path. This includes a path between nodes.
+\item[(H)] From \(c\) to \(p\in ab\), with \(c\notin\{a,b\}\),
+use \(K_{3,3}\) classes \(\{p,d,e\}\) and \(\{a,b,c\}\),
+where \(d,e\) are the unused nodes. From \(p\) reach \(a,b\)
+along the two pieces of \(ab\) and \(c\) along the new path.
+The old nodes \(d,e\) use the six remaining cross branches.
+The only whole branches discarded are \(ac,bc,de\).
+\item[(A)] From \(p\in ab\) to \(q\in ac\) use the same
+classes, but reach \(c\) from \(p\) along the new path and \(qc\).
+The discarded edges are \(bc,de\) and the segment \(aq\).
+Interchanging \(p,b\) with \(q,c\) discards \(bc,de\) and
+the segment \(ap\) instead.
+\item[(D)] From \(p\in ab\) to \(q\in cd\) with disjoint carriers,
+use classes \(\{p,c,d\}\) and \(\{q,a,b\}\).
+The new path, the four halves of \(ab,cd\), and the cross
+branches \(ac,ad,bc,bd\) are all used. In four additional
+variants, replace just one of these four cross branches by
+its two-edge detour through \(e\), the fifth old node.
+\end{description}
+These are subdivisions: the displayed chains have distinct
+internal vertices and meet only at shared branch ends.
+The outside trace of each witness is exactly the chosen path.
+
+For a standard thread path to a node, every crossed branch in
+\eqref{eq:knodes} is nonincident with the target. This retains
+the crossed physical edge in (L). In (H), the additional
+discarded branch \(de\) is not crossed either:
+the branch of the corridor shares a node with every
+nonlocal carrier in the indicated source face, as follows
+from the carrier lists beside \eqref{eq:knodes}.
+The two possible disjoint carriers \(02,13\) in \(I\) occur
+only for the local targets \(2,3\) in that test.
+A local replacement of a full node-to-node branch is covered
+by the same nonincidence.
+
+For two marks on distinct carriers, (D) has at least two
+variants retaining any specified old edge: an edge among the
+four old nodes is retained in at least four variants, and a
+branch at the fifth node occurs in two detours.
+In (A) the two whole lost branches \(bc,de\) must first be
+excluded from the crossing requests. The following table lists
+the adjacent-carrier cases of \eqref{eq:kroute} up to the
+reflection \(0\leftrightarrow1,2\leftrightarrow3\).
+Each item \(k/\ell:mn,rs\) gives the carriers and their two
+common losses.
+\[
+\begin{array}{c|c|l}
+ \text{faces}&\text{crossed carriers}&\text{adjacent carriers and common losses}\\
+ I,J&13,02&02/23:03,14;\quad13/23:12,04\\
+ I,U\ (12)&13,12&01/12:02,34;\quad02/12:01,34;\quad13/12:23,04\\
+ I,U\ (14,24)&01,14&01/14:04,23;\quad02/24:04,13;\quad13/14:34,02\\
+ J,U&23,24&23/12:13,04;\quad23/24:34,01\\
+ U,V&14,04&14/04:01,23;\quad14/34:13,02\\
+    &&24/04:02,13;\quad24/34:23,01
+\end{array}                                                       \tag{8}\label{eq:j3}
+\]
+The two distinct crossed branches never belong to the common
+losses. Each of the two variants may also lose a segment of
+one carrier, the two carriers being different.
+Consequently each crossing has a retaining variant, and the two
+crossings cannot both require the same one; assign them distinct
+retaining variants. The same conclusion holds for (D) by
+its two-or-more choices for either requested edge.
+
+\subsection{Single paths in the \texorpdfstring{\(K_{3,3}\)}{K3,3} base}\label{sec:k33single}
+
+With both endpoints on one branch, replace their interval.
+For marks \(p\in ab,q\in ac\) with common node \(a\),
+delete \(ap\) and use \(q\) in place of \(a\): reach \(b\)
+by the new path and \(pb\), reach \(c\) by \(qc\), and reach
+the third neighbor of \(a\) via \(qa\) and its old branch.
+The second variant deletes \(aq\) instead.
+For disjoint carriers \(ab,cd\) with marks \(p,q\),
+write the original classes as \(\{a,c,h\},\{b,d,g\}\).
+Delete \(ad\) and use classes \(\{p,c,h\},\{b,q,g\}\):
+the extra links \(pg,hq\) go via \(a,d\), respectively,
+and \(pq\) is the new path. Its second variant deletes \(cb\)
+instead. In those two-mark rules the new path reaches a
+new branch endpoint, and the two variants lose intervals of
+different original branches.
+
+From a node \(a\) to an incident mark \(p\in ab\) simply
+replace \(ap\). If \(p\in cb\) with \(c\ne a\) in the
+class of \(a\), delete \(ab\) and use \(p\) in place of \(b\):
+it links to \(a\) by the new path, to \(c\) by \(pc\),
+and to the third node \(r\) of the class via \(pb,br\).
+Between nodes of opposite classes replace their full branch.
+For these rules, a crossed old edge on the way to the target node
+is retained, since Section~\ref{sec:biproutes} only permits crossing a
+branch nonincident with the node, and the deletion is incident with
+the node. Between marks on different carriers, the two
+variant losses lie on different old branches; the two crossings
+in \eqref{eq:j8} or along \(L,F,E\) are on different
+branches. As for (A), assign different retaining variants
+to the two crossings if there are two.
+
+Finally consider a path \(P\) between two nodes \(a,c\) in
+one class. Augment it to a tripod with a third terminal \(t\):
+choose a leg at \(t\), and route its interior end to its
+first meeting with the interior of \(P\) inside the part.
+For a standard path we may use the interior tree.
+If the part is mixed, use one fixed mark \(t\in ub\) with
+\(b\) in the opposite class. Use the tripod center in place of
+\(b\), linking to \(a,c\) by two legs of the tripod and to
+their class's remaining node \(r\) via \(t\); follow \(tr\)
+if \(t\in rb\), otherwise \(tb,br\).
+If the part is type \(T\), use an opposite-class terminal \(d\)
+instead of \(t\); replace \(d\) by the tripod center,
+joining the third node of the original class via \(d\).
+If \(P=P_e\) is a thread request with a crossing, there are
+at least two possible \(d\)'s: a same-class nodal departure
+from a \(T\) part requires at least two contacts in each
+class by the anchor rule. Choose a \(d\) not incident with the
+crossed branch. Only the branches of the chosen replacement
+position can be lost. In either case the two same-class leaves
+identify the original pair and the tripod recovers \(P\).
+
+For type \(S\) all three possible terminal leaves are in the
+same class. Put the tripod center at the position of one node of
+the opposite class, dropping its three old branches.
+Assign the three pairs of original terminals bijectively to the
+three possible replacement positions. The two anchor-to-target
+pairs forbid at most one position each (the opposite-class
+endpoint of the crossed branch), and their forbidden positions
+depend only on the itinerary of that pair of terminals,
+not on the chosen legs. Assign those two pairs distinct
+allowed positions, then assign the remaining pair the unused
+one. The choice is fixed for the part. The missing old node
+identifies the pair, whose unique path in the tripod recovers
+the original \(P\). No other outside edges enter these witnesses.
+In particular different prescribed path requests in one part
+give different witnesses even when the outside trace is a
+tripod rather than a path.
+
+\subsection{A thread crossing a true triangle chord}\label{sec:chord}
+
+Only Mode II admits such a meeting. Its itinerary determines an
+actual chord \(aj\), and we use the conclusion following
+\eqref{eq:j8}, with \(p\in ab\) and other end \(d\) or a mark
+at \(d\). Relabel as \(a=0,j=2\), other same-class node \(4\),
+and \(b=1,d=3\), remaining opposite-class node \(5\).
+Compress the new path \(P\) temporarily to one edge and mark
+its other end \(q\) when it is not the node \(3\).
+The table gives the three chains from each left branch
+vertex to the three right vertices, in the indicated order.
+A string such as \(450\) denotes the path through those vertices.
+\[
+\begin{array}{c|c|c|l}
+ \text{end}&\text{left}&\text{right}&
+       \text{three rows of chains}\\
+ 3 &p,2,4&1,3,0&(p1,p3,p0);\ (21,23,20);\ (41,43,450)\\
+ q\in03&q,2,4&1,3,0&(qp1,q3,q0);\ (21,23,20);\ (41,43,450)\\
+ q\in23&p,2,4&1,q,0&(p1,pq,p0);\ (21,2q,20);\ (41,43q,450)\\
+ q\in43&p,2,4&1,q,0&(p1,pq,p0);\ (21,23q,20);\ (41,4q,450)
+\end{array}                                                       \tag{9}\label{eq:chord}
+\]
+The internal vertices of the nine chains in each row are
+disjoint and avoid the six endpoints. Their only edges
+outside the marked \(X\) are \(P\) and the actual chord \(20\).
+Thus the expansion gives a subdivision, of weight at least
+\(w_e w_{aj}\) for the crossing of thread \(e\) with \(aj\).
+There is at most one triangle crossing of a thread.
+The chord and standard path in the exterior trace determine
+the crossing request; an auxiliary triangle side is erased and
+is never charged.
+
+\subsection{The complete one-part charge}\label{sec:onecharge}
+
+Every meeting inside a single part is on a pair of request
+edges in Corollary~\ref{cor:requests}; no two legs of the same
+terminal meet, and each eligible pair meets at most once.
+For each such pair use the distinct requested path and one
+of its witnesses in Sections~\ref{sec:k5single}--\ref{sec:k33single}.
+Its weight contains the two actual edge factors.
+For a thread's first meeting with \(X\) the singleton request
+has already been assigned the standard path \(P_e\) in that
+corollary. Choose the retaining variant of its witness for the
+actual crossed edge. Its full weight pays this meeting.
+If there is a second old-edge meeting, use the additional
+retaining variant above. A second such meeting occurs only
+between marks on different branches, so both witnesses have
+exterior trace exactly \(P_e\) and are distinct from each other:
+the alternative truncated prefixes are nonempty on different old
+branches, or the choice of detour or deleted full branch differs.
+They do not consume any other path's witness.
+A singleton part has no internal crossings and uses the same
+standard-path rule, without the linear assignment argument.
+No witness in these one-part charges uses a chord.
+
+\section{Two mixed parts in the bipartite base}\label{sec:mix33}
+
+In witnesses using two parts, the interiors of the outside paths
+are disjoint. A helpful retention rule is the following consequence
+of Section~\ref{sec:k33single}. When inserting a new path between
+two marks into a \(K_{3,3}\) subdivision, one can retain a given
+branch if the two marks are on different branches: of the two
+deletions on distinct branches, use the other one.
+If the marks are on the same branch, local replacement retains
+any terminal subpath of that branch which contains neither mark.
+Thus in particular a previously inserted path touching a branch
+endpoint and containing no mark for the next path can be retained
+in either case. A node-to-mark insertion deletes a branch or
+interval at the node and so preserves a branch not incident with it.
+
+\subsection{Four distinct terminals}
+
+For four marks, if both paths are local, replace their intervals.
+On one carrier with alternating endpoints \(x_1,x_2,x_3,x_4\),
+use the first outside path from \(x_1\) to \(x_3\), the old
+interval back to \(x_2\), and the other outside path to \(x_4\).
+The only exception is strict nesting on a common carrier.
+If the first path joins different carriers, perform one of
+its two insertions while keeping both endpoints of the second.
+If that is possible, the retention rule completes the second
+insertion.
+For adjacent first carriers \(ab,ac\), the only obstruction
+is one second endpoint in each of the two alternative deleted
+prefixes at \(a\); then insert the second path first, deleting
+a shorter prefix. For disjoint first carriers \(ab,cd\), with
+\(p\in ab,q\in cd\), the only obstruction is a second path
+between \(r\in ad\) and \(s\in cb\).
+Keep the four branches \(ab,ad,cb,cd\), both outside paths,
+and \(a\)--\(g\)--\(c\) through the third node \(g\) of the
+class of \(b,d\). The classes after suppressing \(b,d,g\)
+are \(\{a,q,s\}\) and \(\{c,p,r\}\).
+Their nine chains are supplied by these retained edges, so both
+paths occur.
+
+Now consider one node endpoint, and write \(P\) for the path
+from node \(a\) to a mark \(p\); the other path \(Q\) joins
+two marks. If \(P\) is local on \(ab\) and neither mark of \(Q\)
+is lost on replacing \(ap\), use the retention rule. On one
+carrier the alternating case is handled as above; strict
+nesting is the only exception there.
+Otherwise one mark \(y\) of \(Q\) is strictly inside \(ap\)
+and the other \(z\) lies on another carrier. Insert \(Q\) first:
+\begin{itemize}
+\item if \(z\)'s branch is at \(a\), delete \(ay\);
+\(a,p\) become marks on different branches from the
+new node \(z\);
+\item if \(z\)'s branch is \(cb\), delete \(bz\);
+\(y\) replaces \(b\), and the node-to-mark insertion of \(P\)
+drops \(ay\), not the branch \(yc\) carrying \(Q\);
+\item if \(z\in cd\) has disjoint carrier, delete \(ad\);
+\(a,p\) are marks and the ordinary two-mark insertion can
+retain the standalone branch \(yz\).
+\end{itemize}
+For nonlocal \(P:a\to p\in cb\), \(c\ne a\), it deletes \(ab\)
+and replaces \(b\) by \(p\). If both \(Q\)-marks survive, insert
+\(Q\) by retention. If both lie on \(ab\), this is an exception.
+Otherwise let \(y\in ab\) be the lost mark and \(z\) the other.
+If \(z\) is on a branch at \(a\), insert \(Q\) first deleting
+\(ay\); the points \(a,p\) are on different branches and its
+branch can be kept. If \(z\) is on a disjoint \(ed\), delete
+\(ad\) when inserting \(Q\); again \(a,p\) become marks on
+different branches and retain \(Q\).
+If \(z\in eb\), try inserting \(Q\) first by deleting \(bz\),
+with \(y\) replacing \(b\). When \(p\) survives, insert \(P\)
+by deleting \(ay\), preserving \(Q\) on \(ye\).
+The sole failure is \(e=c\) with order \(c,z,p,b\).
+Use \(P,pb\) as branch \(ab\), and \(cz,Q,yb\) as branch \(cb\);
+only \(b\) is shared by these two new branches.
+
+For two node endpoints in the same class, if both links are local,
+their carriers differ. Otherwise the first nonlocal insertion
+\(a\to p\in cb\) deletes \(ab\), with \(p\) replacing \(b\).
+For a second distinct node \(j\) in the class of \(a\), if
+its mark survives, insert its link without affecting the
+standalone branch \(ap\). If its mark lies on \(ab\), reverse
+the insertion order. The residual case has the other mark
+\(q\in ab\) and node \(j=c\); replace \(ab\) by \(P,pb\)
+and \(cb\) by \(Q,qb\). Both are distinct branches incident
+with \(b\).
+
+For node endpoints of opposite classes, two local links
+are immediate unless on the same carrier, where the disjoint
+or alternating interval rules apply.
+Otherwise insert the nonlocal \(P:a\to p\in cb\) first and
+let \(Q:j\to q\) with \(j\) in the class of \(b\).
+If \(q\) survives and \(j\ne b\), insert \(Q\) at \(j\)
+while retaining \(ap\). If \(j=b\) the points of \(Q\) are
+now both marks and retention applies.
+If \(q\in ab\) but \(j\ne b\), insert \(Q\) first replacing
+\(a\) by \(q\) and deleting \(aj\); then \(a,p\) are marks
+and one can retain the standalone branch \(jq\).
+The remaining exception is \(Q:b\to q\in ab\), the first
+forbidden meeting of Section~\ref{sec:forbidden}.
+
+The other exceptions identified above cannot give a meeting.
+The smaller of two nested intervals has two marks as ends;
+its zero-length arc cuts off an interval containing no
+foreign endpoint or corridor of the other route.
+Similarly the exceptional local path on a discarded branch
+\(ab\) has two marks, and the nonlinear \(P\) has neither
+terminal in the interval it cuts off (its node is at the
+very end of the branch). Thus for an actual crossing with
+four distinct terminals the completed witness uses both
+ordinary paths in their entirety.
+
+\subsection{One common mark}
+
+Two mixed threads only arrive at a node, so a common
+endpoint of crossing threads is a mark \(t\).
+Let \(u,v,x\) be as in \eqref{eq:inv}.
+Fix the second part's ordinary path \(tv\).
+We may keep the first part's ordinary path \(tu\), use the
+path \(xu\) from its fixed support leg to the same actual
+target leg, or use the tripod of these three legs. The case
+\(x=u\) is excluded by \eqref{eq:inv}; a triggered support
+change never concerns a singleton part.
+
+If \(u,v\) are marks and \(x\) is a mark with \(x\ne v\),
+use \(xu,tv\). In the only problematic four-mark case of
+one common carrier, \(x,u\) are later than \(t\) globally,
+and \(t,x,v,u\) is the order on that carrier by
+\eqref{eq:inv}; the intervals alternate.
+For \(x=v\) use the following three-mark rules.
+On one carrier \(t,v,u\) occur in this order; concatenate
+\(tv,vu\) as an interval replacement.
+For two marks on one carrier first use the local link and
+then the remaining link to the other carrier, retaining the
+local replacement. For three distinct carriers with two
+adjacent, first insert the link between those adjacent
+carriers, choosing \(tu\) or \(vu\) if needed. For the common
+end \(s\) of the first and second links, delete the initial
+segment toward \(s\) from the shared node of the adjacent
+carriers. The other end becomes a node and \(s\) remains
+a mark. The remaining mark lies on an undisturbed carrier.
+Retention applies; if both now lie on one branch, its replaced
+interval cannot hit the first path, which runs from \(s\) to
+the new node with no third mark inside it.
+If all three carriers are disjoint, write
+\(t\in ab,u\in cd,v\in hg\). Insert \(tu\) deleting \(ad\)
+to get classes \(\{t,c,h\},\{b,u,g\}\). Then insert \(tv\)
+at node \(t\) by deleting \(tg\); the \(tu\) branch survives.
+If \(x\) is a node and \(u,v\) marks, use \(xu,tv\).
+A nested local configuration would require \(u\) on the
+anchor's later same-carrier interval, which precedes every
+node in the contour, contradicting \(x\prec_t u\).
+The exception of a lost local interval would force \(v\)
+in one of the extreme same-carrier intervals of \(t\),
+with both \(x,u\) outside that interval, again contradicting
+\eqref{eq:inv}. Thus the distinct-terminal rules apply.
+
+Suppose exactly one of \(u,v\) is a node \(a\), and call the
+other, a mark, \(s\). The ordinary paths \(ta,ts\) work
+unless
+\[
+  \text{(i) }s\text{ is strictly between }t,a\text{ on one carrier},
+  \qquad
+  \text{(ii) }t\in cb,\ s\in ad,\ c\ne a,\ b\ne d .       \tag{10}
+\]
+To see this, if \(ta\) is local and \(s\) lies off its
+carrier, use \(ta\) then \(ts\) retaining that branch; if
+\(t\) lies between \(s,a\) concatenate. If \(ta\) is nonlocal,
+it loses \(ab\). When \(s\in ab\), instead insert \(ts\)
+deleting \(bt\) and use \(s\) in place of \(b\), so that
+adding \(ta\) loses \(as\), not the \(cs\) branch containing
+\(ts\). When \(s\notin ab\), insert \(ta\) first using \(t\)
+in place of \(b\); inserting \(ts\) only threatens \(ta\)
+if \(s\) lies on a remaining branch at \(a\), exactly (ii).
+
+In (i) one must have \(u=a,v=s\), for otherwise \(s\), as a
+departure target from \(t\), lies in the initial interval
+ahead of every node. In fact \(s\) is in that initial interval;
+a mark of the other extreme could not precede \(u=a\).
+The support \(x\) is then \(s\) or between \(t\) and \(s\);
+use \(ts,sa\) in the former case and \(ts,xa\) with alternating
+ends in the latter.
+In (ii), if \(x=v\), the support link is \(sa\).
+Replace the local interval \(as\) then insert the remaining
+ordinary link, which keeps the local replacement
+(\(ta\) deletes \(ab\) or \(ts\) has a retaining variant).
+For \(x\ne v\), the following choices finish:
+\begin{itemize}
+\item \(v=a\): use \(xs,ta\).
+Since \(s\notin ab\), neither the local-interval nor the
+opposite-node exception can apply.
+\item \(u=a\) and \(x\) a mark: use \(xa,ts\);
+\(ts\) is between distinct carriers, so it cannot be the
+lost local interval and there is only one node.
+\item \(u=a\) and \(x\) a node in \(a\)'s class:
+use the first part's tripod on \(x,a,t\) with center \(o\)
+in place of \(b\). The mark \(t\) now lies inside the branch
+from \(o\) to the third node \(r\) of that class; this branch
+goes via \(t\) either directly to \(r=c\) or via \(b\).
+Insert \(ts\) between this branch and \(ad\) by deleting
+\(rd\), preserving the full tripod.
+\item \(u=a\) and \(x\) in the other class:
+replace \(ax\) by \(xu\). If \(x\ne d\), the two marks
+of \(ts\) survive, and choose a variant preserving this
+replacement. If \(x=d\), use the freed interval \(ds\)
+followed by \(st\) as a link from \(d\) to \(t\).
+This deletes \(dc\), not the replaced \(da\).
+\end{itemize}
+
+Finally let both \(u,v\) be nodes. In the same class, if \(t\)
+lies on a branch at one of them do its local replacement first
+and add the other link. Otherwise \(t\in rb\) for the third
+node \(r\) of their class, and \(t\) replaces \(b\), linked to
+\(u,v\) by the two outside paths and to \(r\) by the old
+interval. For opposite classes, if \(t\) lies on their common
+branch concatenate the two paths; if on a branch of exactly
+one of them do its local replacement before adding the other.
+Otherwise write \(u=a,v=d,t\in cb\) with \(a,c\) in one class,
+\(b,d\) in the other, \(a\ne c,b\ne d\).
+If \(x\) is a mark, the paths \(xa,td\) work by the four-terminal
+case: \(td\) deletes \(dc\), which is not the carrier of a
+local path at \(a\).
+If \(x\) is a node in the class of \(d\), replace \(ax\) by
+\(xa\) and insert \(td\) deleting \(dc\) (also valid if \(x=d\)).
+If \(x\) is in the class of \(a\), use the tripod on \(x,a,t\)
+with center \(o\) in place of \(b\) as above, and then insert
+\(td\) deleting \(dr\), where \(t\) lies on \(or\).
+This retains the entire tripod.
+
+Every case keeps the actual target leg of the first thread and
+the entire standard path of the second. In the exterior trace,
+an ordinary path is identified by its anchor leg, a support path
+by absence of the anchor and presence of the fixed support leg,
+and a tripod by its three leaves with the fixed anchor and support
+legs. Thus the two actual thread edges are recovered. If two
+parts share both contacts, two mixed threads have the same
+orientation and do not meet. It follows that actual mixed-pair
+crossings here are assigned distinct subdivision edge sets,
+with weight at least the product of their physical edge weights.
+
+\section{Two mixed parts in the \texorpdfstring{\(K_5\)}{K5} base}\label{sec:mix5}
+
+Use the same terminology for outside paths, and rules
+(L),(H),(A),(D) of Section~\ref{sec:k5single}. We first give
+the distinct-terminal construction. Each path is mixed, so
+has at least one mark. Two possible exceptions are:
+strictly nested local intervals on one carrier, and a local
+path on a whole branch discarded by (H) or by both variants
+of (A) for the other path.
+
+\subsection{Four distinct terminals: branch constructions}
+
+If both paths are local, replace their intervals, using the
+backward traversal between the two middle endpoints when the
+intervals on a common carrier alternate.
+If only \(P\) is local on \(ab\) and \(Q\) is of type (H),
+apply (H) first. If \(ab\) survives it is one branch or is
+split into two at the endpoint of \(Q\). A local insertion
+or the retention rule of Section~\ref{sec:mix33} preserves
+\(Q\). In the case with a node at an end of \(P\), the
+insertion in the new \(K_{3,3}\) removes a branch at that
+node, not \(Q\), whose endpoints differ from it.
+If \(Q\) has two marks, perform \(P\)'s local replacement
+first. When neither mark of \(Q\) was lost, retain the
+altered carrier in (A) by choosing the other truncated
+prefix, if necessary, or in (D) by choosing an appropriate
+fifth-node detour. The only possible common full loss is
+one of the exceptional (A) branches. If one mark of \(Q\)
+was lost in the local interval, join it to an interior
+endpoint of \(P\) by the free old interval. The augmented
+\(Q\) now joins marks of different carriers and can be
+inserted retaining the altered branch.
+
+For two (H) paths write \(P:c\to p\in ab\), \(Q:j\to q\).
+After (H) for \(P\), if \(q\) survives, insert \(Q\) at
+\(j\) in the \(K_{3,3}\), preserving \(P\)'s standalone
+branch. Otherwise reverse the order. For \(q\in de\)
+the node \(j\) is \(a\) or \(b\), and the reverse rule
+preserves \(ab\). For \(q\in ac\) (or symmetrically \(bc\)),
+the reverse rule only loses \(ab\) when \(j=b\) (or \(a\)).
+In the case \(q\in ac,j=b\), replace the original
+branches \(ab,ac\) by \(aq,Q\) and \(ap,P\), respectively.
+The other eight branches remain.
+
+For (H) path \(P:c\to p\in ab\) and a two-mark
+nonlocal \(Q\), apply (H). If both \(Q\) endpoints survive
+use retention. If exactly one was lost, extend \(Q\) to an
+old endpoint other than \(c\) via the free part of the lost
+branch. Insert from this endpoint and keep \(P\).
+If both were lost, up to \(a,b\) symmetry there are two cases.
+For \(q\in ac,r\in bc\), take classes \(\{a,b,c\}\) and
+\(\{p,q,d\}\). From \(p\) reach \(a,b\) on \(ab\) and \(c\)
+via \(P\); from \(q\) reach \(a,c\) on \(ac\) and \(b\)
+via \(Q,rb\); from \(d\) all three links are old.
+For \(q\in ac,r\in de\), apply (D) to \(Q\) and use
+the detour \(a\)--\(b\)--\(d\) for the \(ad\) link.
+The mark \(p\) survives on that link. Inserting \(P\)
+from \(c\) to it removes \(cd\), not \(Q\).
+
+For two nonlocal mark-to-mark paths, suppose first that
+\(P\) has type (A), \(p\in ab,q\in ac\).
+If neither endpoint of \(Q\) is on \(bc,de\), one (A)
+variant preserves both unless they lie one in each of
+the two possible lost prefixes. In that case insert \(Q\)
+first and lose its shorter prefix, keeping \(p,q\) on
+different branches; now insert \(P\) retaining \(Q\).
+If just one lies on \(bc,de\), choose the variant retaining
+the other endpoint. Extend \(Q\) to an old endpoint along
+the free lost branch, choosing an endpoint not on the
+branch carrying \(P\) (one branch endpoint of \(P\)'s carrier
+is a new mark). Insert the extended path keeping \(P\).
+If both \(Q\) endpoints lie on the two whole lost branches
+\(bc,de\), first apply (D) to \(Q\), using the detour
+\(b\)--\(a\)--\(d\) for \(bd\), so \(p\) survives.
+The old segment \(cq\) is free. Join it to \(P\) to make
+a node-to-mark link from \(c\) to \(p\); this deletes \(cd\),
+not \(Q\). In all cases with two surviving endpoints,
+the previously inserted path has a branch endpoint and
+no further mark in its interior, so it survives the
+retention step.
+
+If both paths are (D), do \(P\) first. With the no-fifth-node
+variant at most one \(Q\)-mark was lost, as the carriers of
+\(Q\) are disjoint. If that mark lies on \(ie\), with unused
+node \(e\), bring it back by detouring one cross branch at
+\(i\) through \(e\). This sacrifices no other endpoint of \(Q\)
+because its carrier is not incident with \(i\). Insert \(Q\)
+in the resulting \(K_{3,3}\), retaining \(P\).
+
+\subsection{Why the distinct-terminal exceptions do not meet}
+
+A zero-length local arc between two marks on one carrier cuts
+off no foreign corridor. Thus it cannot meet a strictly nesting
+arc or an arc on the carrier that deletes its entire branch;
+in these exceptions the other route has no endpoint in the interval.
+It remains to consider a local link from a mark to a node,
+on an excluded branch of (H) or (A).
+
+On an uncrossed side, the only port that could enter the cut-off
+interval lies through that branch. For (H) a lost branch at the
+target node cannot be crossed on the route to that node, and
+the lost \(de\) is not in the source triangle at \(ab\).
+For (A) every crossed branch is incident with the source
+or destination disk of its two-step path. The branch \(de\)
+is in neither. If the lost branch \(bc\) is an uncrossed
+side of the same assigned disk as the marks on \(ab\), and
+\(ab\) is not a diagonal, the disk is an all-old triangle
+\(abc\). The marks on \(ac\) are assigned to it as well,
+and no crossing is used. If \(ab\) is a diagonal, the
+possibilities are \(02,12\) or \(13,03\), with lost
+branch \(01\). The middle faces \(I_1,I_3\) in
+\eqref{eq:kroute} avoid \(01\). Interchange \(b,c\) for the
+other endpoint. For a near end on a diagonal, the reserved
+corridor at \(w\) is outside the cut-off interval.
+
+For the far end \(2\) of \(02\), the local thread is from
+\(0w\) along \(I_0,I_1\) across \(w1\). List the possible
+other links discarding \(02\):
+\begin{itemize}
+\item (H) with \(02\) incident to its target: the target must
+be \(0\) (four terminals distinct), with carrier \(21,23,24\).
+The routes \(O_1,O_0\) or \(I_2,I_3\) are disjoint.
+\item (H) with \(02=de\): the mark-to-node pairs are \(13\to4\),
+\(14\to3\), \(34\to1\), where the left label is the carrier.
+Their routes are \(I_0,O_0\), \(O_1,O_2\), \(O_3,O_0\).
+\item (A) with \(02=de\): the carrier pairs are the three pairs
+of \(13,14,34\). They use \(I_0,O_0,O_1\),
+\(I_0,O_0,O_3\), or \(O_1,O_0,O_3\).
+\end{itemize}
+In the last two items, only \(I_0\) can be shared.
+The slot on \(13\) is beyond the \(w1\) corridor away from \(w\),
+and the \(I_0O_0\) port lies on \(01\); both are outside the
+cut-off corner at \(w\). For (A) with \(02=bc\), the carrier
+pairs \(03,23\) or \(04,24\) use \(O_3,O_2,I_2\) or
+\(O_3,O_0,O_1\), disjoint from the local route.
+The pair \(01,12\) uses \(I_0,I_1,O_1\).
+In the \(I_0,I_1\) union disk the order is the local slot on
+\(0w\), the other mark on \(01\), its exit port on \(12\),
+and the local target \(2\); the ends do not alternate.
+Reflect to handle far \(3\) on \(13\).
+This reflection preserves all routes involved in this check;
+the nonsymmetric \(I,J\) middle choice is not used.
+Thus actual crossings of two four-terminal mixed threads admit
+the two ordinary paths.
+
+\subsection{A common mark and support substitution}
+
+The notation \(t,u,v,x\) is as in \eqref{eq:inv}.
+Fix the second part's path \(tv\) and allow \(tu\) or \(xu\)
+in the first, using its same physical target leg.
+
+First let \(u,v\) be marks and \(x\ne v\).
+If \(x\) is a mark, use \(xu,tv\).
+If \(xu\) is on a whole branch lost by (A) for \(tv\), then
+\(x,u\) are in one foreign branch interval of the contour
+while \(v\) is outside, contradicting \eqref{eq:inv}.
+If \(tv\) is on a branch lost by (A) for \(xu\), then \(v\)
+is in an extreme interval of its own branch while \(x,u\)
+lie outside, also impossible. If all four marks lie on
+one carrier then \(t,x,v,u\) is their order and the
+intervals alternate. For \(x\) a node, the same extreme-interval
+argument rules out a local \(tv\) on an (H) loss, and \(u\)
+on the anchor's initial interval would precede \(x\).
+The remaining obstacle is local \(xu\) on a whole branch
+discarded by (A) for \(tv\). Insert \(tv\) with \(v\) as
+new node and \(t\) internal; use \(tu\) instead of \(xu\),
+extended along the free branch from \(u\) to an old node not
+an endpoint of the branch carrying \(tv\). One of its two
+old ends is available because \(v\) is a new node.
+This insertion retains \(tv\).
+
+If \(u,v\) are marks and \(x=v\), use the three-point order \(t,v,u\)
+on a common carrier, concatenating \(tv,vu\). If two of the
+three marks share a carrier, insert that local path first
+and a retaining variant for the other path, using \(tu\)
+or \(vu\) as needed. For three distinct carriers, if \(t,v\)
+have adjacent carriers, use (A) with \(v\) as node and \(t\)
+internal. Insert \(tu\) by retention if \(u\) survives;
+if not, use the free-branch approach just described.
+For disjoint \(t,v\) carriers use (D) with a fifth-node detour
+if needed to keep \(u\). Its carrier in the new subdivision
+is a cross-branch not incident with \(v\), so insertion
+from node \(t\) to \(u\) retains the \(tv\) branch.
+
+Next let exactly one of \(u,v\) be a node \(c\), the other
+mark \(s\). If \(tc\) is local, first insert it then add \(ts\)
+retaining that branch when \(s\) is elsewhere.
+If \(t\) lies between \(s,c\), concatenate both ordinary paths.
+If \(s\) lies strictly between \(t,c\), it cannot be \(u\)
+with \(v=c\), by the initial later-mark interval.
+For \(u=c,v=s\), use \(ts,sc\) for \(x=s\) or the alternating
+links \(ts,xc\) for \(x\) between \(t,s\).
+
+If \(tc\) is (H) with \(t\in ab\), the lost branches are
+\(ac,bc,de\). When \(s\) belongs to \(ac\) or \(bc\), apply
+(H) and use \(ts\) extended by its free interval to \(a\) or \(b\),
+replacing \(ta\) or \(tb\) without losing \(tc\).
+When \(s\in de\), use the concatenation \(ct,ts\) in a
+single (H) for a link from \(c\) to \(s\in de\).
+Its discarded branches include \(ab\), freeing the mark \(t\).
+If \(s\) is elsewhere, insertion after (H) for \(tc\) can
+lose \(tc\) only for \(s\in cd\) or \(ce\).
+By symmetry take \(s\in cd\):
+\begin{itemize}
+\item \(v=c,u=s\): keep (H) for \(tc\) and insert \(xs\).
+If \(x\) is a retained mark, use retention. If \(x\) is a
+node other than \(c\), its insertion preserves \(tc\);
+if \(x=c\), use local replacement on \(cd\).
+If \(x\) was lost on \(ac,bc,de\), approach it from a free
+old endpoint other than \(c\) and extend \(xs\).
+\item \(v=s,u=c\): use (D) for \(ts\), with classes
+\(\{t,c,d\},\{s,a,b\}\), possibly detouring via \(e\).
+If \(x\ne s\) is a mark, keep it by a detour if necessary
+and insert \(xc\) at \(c\), without discarding \(ts\).
+For \(x=s,a,b\) replace the cross branch from \(c\).
+For \(x=e\) use \(ec\) in a two-branch detour replacing
+a cross branch at \(c\). For \(x=d\), first replace \(cd\)
+by \(xc\). Join the free old \(cs\) interval to \(st\)
+to make a link from \(c\) to \(t\). Apply (H) to this link,
+losing \(ac,bc,de\), but retaining the replaced \(cd\).
+\end{itemize}
+
+Finally, if \(u,v\) are both nodes, concatenate the paths
+when \(t\) lies on \(uv\), and use a local replacement
+then (H) when \(t\) lies on a branch of exactly one of them.
+Otherwise \(t\in ab\) with \(a,b\) disjoint from \(u,v\).
+There is a \(K_5\) on \(a,b,u,v,t\) with the two exterior
+links from \(t\) to \(u,v\), its two old links from \(t\)
+on \(ab\), and a detour \(a\)--\(e\)--\(b\) for \(ab\)
+through the fifth old node \(e\). Leave every other branch.
+This uses both ordinary paths without a support change.
+
+All extensions in these constructions are along freed pieces
+of \(X\) only. The exterior trace therefore recovers each
+part's path, and the actual thread edge is the nonanchor
+leg for an ordinary path or the other leg from the fixed
+support leg for a substituted path. Hence different meetings
+give distinct edge sets, with both crossing edges present.
+
+\section{Charges involving nodal parts}\label{sec:nodal}
+
+At a terminal \(i\) of a nodal part write
+\(M_i=\sum_{\ell\in L_i}w_\ell\) and \(M=\sum_iM_i\).
+There are at least three terminals and all \(M_i\ge1\).
+The total outgoing thread weight, for anchor \(t\), is \(M-M_t\le M-1\).
+Using the fixed tree, a specified pair of terminals \(i,j\)
+supplies paths with summed weight at least \(M_iM_j\),
+one for each independent pair of physical legs.
+A specified triple supplies tripods of summed weight at least
+\(M_iM_jM_k\), distinguishable by their three legs.
+Different parts have disjoint edges, so product bounds multiply
+across parts. We never multiply two overlapping path weights
+within one part. A fixed thread of the other part of weight \(w_e\)
+can meet a nodal part at cost at most \(w_e(M-M_t)\), since any
+thread pair meets at most once.
+
+If the graph of allowed terminal pairs is connected, its path
+mass is at least \(M-1\): on an allowed spanning tree sum
+\(M_iM_j\ge M_i+M_j-1\), and use
+\(\sum_i(\deg(i)-1)=r-2\) for the \(r\) terminals.
+For a type \(T\) part in the bipartite base, denote by \(W\)
+a tree path between nodes of opposite classes, with its two
+chosen legs. Their total mass is at least
+\(M_A M_D\ge M_A+M_D-1=M-1\), where the two sums are over
+the two classes. If there are at least two terminals in
+each class, we may prohibit one opposite-class pair. Writing
+\(i,j\) for its two masses and \(u,v\ge1\) for the residual
+masses in the two classes, the remaining mass is at least
+\[
+             iv+ju+uv\ge i+j+u+v-1=M-1.                 \tag{11}
+\]
+
+\subsection{Nodal parts in the \texorpdfstring{\(K_5\)}{K5} base}
+
+For two nodal parts take any tree path in the first and all
+tree paths in the second except those with its same pair of
+ends. The allowed graph in the second is a complete graph on
+at least three terminals with at most one edge removed, hence
+connected. The two paths replace different branches
+independently, even when they share one node.
+Their combined mass over these distinct witnesses dominates
+the product of the outgoing thread weights.
+
+For a nodal part and a mixed part fix a standard mixed path
+\(P=P_e\) and take all nodal tree paths \(W\) for these allowed
+pairs:
+\[
+\begin{array}{c|l}
+ \text{type of }P &\text{forbidden pairs}\\
+ \text{(L)}&\text{its carrier}\\
+ \text{(H)}&ac,bc,de\\
+ \text{(A)}&bc,de\\
+ \text{(D)}&\text{none}.
+\end{array}
+\]
+If the branch of \(W\) is not a carrier of a mark of \(P\),
+use the appropriate single-path rule retaining that branch,
+via a fifth-node detour if necessary in (D).
+If \(W\) replaces \(ab\) with \(p\in ab\) the mark of an
+(H) link from \(c\), take \(P,pa\) in place of \(ca\).
+For (A), when \(W\) replaces a carrier of a mark \(p\),
+reach \(p\) from the common node of the two carriers via the
+free segment, then use \(P\) to reach the other mark, replacing
+a local interval on the other carrier. For (D) with
+\(p\in ab,q\in cd\), reach \(p\) from \(a\), proceed along
+\(P\), and apply (H) to the resulting link from \(a\) to \(q\).
+The discarded branches \(ac,ad,be\) do not include \(W\).
+These constructions preserve both entire paths.
+
+The allowed graph is connected in (L),(A),(D):
+deleting at most two disjoint edges leaves every induced set
+of three or more vertices connected. In (H) the allowed
+graph is connected unless the terminals are exactly \(\{a,b,c\}\).
+If not all of \(a,b,c\) occur, the removed pairs form a matching.
+If they all occur and one of \(d,e\) occurs, that node connects
+to all three, and likewise the other if present.
+For the exceptional triple keep the paths \(W\) at \(a,b\) and
+add two variants for each tripod on \(a,b,c\) with center \(o\):
+use classes \(\{p,o,d\},\{a,b,c\}\) or
+\(\{p,o,e\},\{a,b,c\}\). The links from \(p\) use the
+halves of \(ab\) and \(P\), the center uses its three arms,
+and the remaining node uses its three old branches.
+The variants are distinct and their two kinds of outside trace
+have two and three legs, respectively. Their total nodal mass is
+at least \(M_aM_b+2M_aM_bM_c\ge M-1\).
+This also pays all meetings with the fixed \(e\).
+
+\subsection{Nodal parts in the \texorpdfstring{\(K_{3,3}\)}{K3,3} base: one mixed part}
+
+Again fix the mixed thread \(e\) and its standard path \(P\).
+For a type \(S\) part put \(\tau=M_aM_cM_r\) for its three
+terminal masses. Its outgoing thread weight is at most \(2\tau\),
+at most \(\tau\) to each target. For every choice of tripod
+with center \(o\) in \(S\), give two distinct witnesses using
+the tripod and all of \(P\), as follows, with terminals of \(S\)
+in class \(A_0\).
+If \(P\) has two marks or a mark and a node of \(A_0\), call
+the \(D_0\)-ends of its mark carriers the positions of \(P\).
+If only one position occurs, replace either of the other
+two \(D_0\) nodes by \(o\), then insert \(P\) at its
+untouched position. The unused position distinguishes
+the two variants, and the tripod is left intact.
+For two distinct positions replace the third node by \(o\).
+The two insertion variants for the two marks in the two
+other positions retain the entire tripod.
+If \(P\) has target \(b\in D_0\) and mark \(p\in ad\), with
+\(a\in A_0\), then for \(b=d\) the link is local and either
+other replacement position is available.
+If \(b\ne d\), replace the third position by \(o\) and
+insert \(bp\) deleting \(ba\) for the first witness.
+For the second replace \(b\) itself by \(o\) and use the freed
+old \(ab\) followed by \(bp=P\) to replace \(ap\) inside
+branch \(ad\). This variant retains \(ab\), unlike the first.
+Together the two copies of every tripod supply mass at least
+\(2w_e\tau\), sufficient for the whole charge.
+
+For a \(T\) part consider a tree path \(W\) replacing its
+opposite-class branch \(ab\). At most one pair \(ab\) must
+be excluded, and then its endpoint is the node target of \(P\).
+Here is the complete check.
+A local two-mark \(P\) has no meetings with a nodal part,
+by the zero-length interval in its source disk.
+For a nonlocal two-mark \(P\), if neither mark was on \(ab\)
+there is a retaining variant. If \(p\in ab\), the old
+intervals of \(ab\) are free. If the other mark \(q\) belongs
+to a branch at \(a\) or \(b\), join the corresponding old
+endpoint to \(p\) then via \(P\) to \(q\), a local replacement
+on the other branch. Otherwise approach via \(a,p\) and
+insert the nonlocal link to \(q\), losing a branch at \(a\)
+other than \(ab\).
+If the target is \(j\) and the mark \(p\in ab\), and
+\(j\notin\{a,b\}\), approach \(p\) from the endpoint of
+\(ab\) opposite to \(j\)'s class and replace the old branch
+to \(j\) by this interval and \(P\). If the target \(j\)
+is an endpoint of \(ab\), the only forbidden pair is the
+carrier itself. When \(p\) is elsewhere, a local \(P\)
+changes just its carrier, and a nonlocal one deletes only
+the branch from \(j\) to the opposite endpoint of its
+mark carrier. This completes the claimed one-pair exclusion.
+In each allowed case the exterior trace is \(P,W\).
+
+If \(T\) has at least two contacts in each class, use
+\((11)\) and the one-pair exclusion. Otherwise let its
+anchor \(a\) be unique in its class; use the standard \(W\)
+for each outgoing thread not of the excluded type.
+If the excluded other endpoint is \(b\), no meeting occurs
+when \(P\) has target \(b\) (both arrive there), or has
+target \(a\) with mark on \(ab\) (the second forbidden
+meeting of Section~\ref{sec:forbidden}).
+In the remaining case \(P:p\in cb\to a\) is nonlocal.
+Choose an additional terminal \(d\ne b\) of the \(T\) part.
+Use a tripod on \(a,b,d\) with center \(o\) in place of \(a\),
+with the actual \(b\)-leg of the charged thread and fixed
+other legs. Connect \(o\) to the third node \(g\) of
+the opposite class via the tripod's \(a\)-leaf and old \(ag\).
+The two ends of \(P\) are now marks on disjoint branches
+\(og,cb\); insert \(P\) by deleting \(cg\), retaining the
+whole tripod. The three-leg trace identifies the chosen
+\(b\)-leg and is different from any ordinary \(W\) trace.
+The weights of the actual crossing edges are retained in
+these special individual charges.
+
+\subsection{Nodal parts in the \texorpdfstring{\(K_{3,3}\)}{K3,3} base: both nodal}
+
+For two \(S\)'s on the same class, their anchors coincide
+and arrivals at the same target do not meet. The total
+cost is at most \(2\tau\tau'\).
+For each pair of tripods replace two opposite-class nodes
+by their respective centers, leaving the third old node.
+Fix the assignment of the two centers to the two positions
+in any order; there are three choices of retained node.
+The three variants are distinct and supply at least
+\(3\tau\tau'\).
+For \(S\)'s on different classes, the crude upper bound
+is \(4\tau\tau'\). With centers \(p,q\) for the tripods
+on \(A_0,D_0\) respectively, for each \(a\in A_0,b\in D_0\)
+choose classes
+\((A_0\setminus\{a\})\cup\{q\}\) and
+\((D_0\setminus\{b\})\cup\{p\}\).
+Keep all cross branches among the four retained nodes and
+their corresponding tripod arms, and join the centers via
+\(p,a,b,q\) along the remaining two arms and old \(ab\).
+The replaced old nodes are recoverable as the degree-two
+old nodes on this link. Thus nine distinct choices for every
+pair of tripods cover the charge.
+
+For \(S\) and \(T\), take a tripod in \(S\) and a path
+\(W\) of opposite-class terminals in \(T\). The center
+of the tripod can replace either of the two nodes in the
+opposite class to \(S\) that are not an end of \(W\),
+retaining the branch to be replaced by \(W\).
+These two choices give mass \(2\tau\) times the opposite-path
+mass in \(T\), sufficient for the product of outgoing masses.
+
+For two \(T\)'s, if one has at least two contacts per class,
+for each opposite-class path in the other, use \((11)\) to
+choose all opposite paths in the first except those with
+the same ends. Substitute the two distinct branches
+simultaneously. The total witness mass dominates the product
+of outgoing masses.
+If each part has a unique terminal in one class, use the
+specific standard paths of the two threads. Different pairs
+of endpoints allow simultaneous replacement. Same-oriented
+threads with identical endpoints do not meet. For
+opposite orientations \(a\to b\) and \(b\to a\) choose an
+additional target \(d\ne b\) in the first part and \(c\ne a\)
+in the second. Let their tripod centers be \(p,q\), with
+leaves \(a,b,d\) and \(b,a,c\), using the actual target
+legs of the two charged threads. Let \(r,g\) be the remaining
+nodes of the classes of \(a,b\), respectively.
+Use classes \(\{p,q,r\},\{a,b,d\}\). The three links from \(p\)
+are its tripod arms, from \(q\) use two arms to \(a,b\)
+and the remaining arm via \(c,cd\) to \(d\).
+From \(r\) go to \(b,d\) on their old branches and to \(a\)
+via \(g\). These nine chains are internally disjoint.
+The different target legs identify the two charged threads.
+The two tripod traces are disjoint as a family from the
+two ordinary-path traces, which have only two legs per part.
+
+In all nodal aggregate families the prescribed legs, the two
+external parts and, when there is a choice, the removed
+or retained old positions distinguish the witnesses.
+For mixed versus nodal the fixed ordinary \(P_e\) separates
+the classes indexed by the mixed thread; in the individual
+charges the actual nodal target legs separate the remaining
+requests. The aggregate comparison uses the product of sums
+of actual outgoing weights, not a purported edgewise injection
+for these aggregate families.
+
+\section{Summing the disjoint charges}\label{sec:sum}
+
+We use four disjoint families of subdivision edge sets.
+First, the sole old crossing is charged to \(X\) itself.
+Second, the own-part and old-branch crossings use exactly
+one external part and no chord, by Section~\ref{sec:onecharge}.
+Distinct path requests and the extra variants on the same
+two-mark trace in that section distinguish its witnesses.
+Third, meetings of different parts use exactly those two
+external parts and no chord, by Sections~\ref{sec:mix33},
+\ref{sec:mix5}, and~\ref{sec:nodal}. The two mixed paths
+or tripod identify the thread requests. The nodal comparisons
+use distinct witnesses for the whole group; their exterior
+traces and any stated old-position choices distinguish them
+inside and between those groups. Fourth, a crossed true chord
+and its one external path are recognized from the outside
+trace exactly as in Section~\ref{sec:chord}.
+Thus no edge set in one family is spent in another family.
+There are no other meetings in the drawing: protected tree
+edges, stubs, and unopened corridor strips never cross;
+the only branch or chord crossings are the chosen transitions.
+An auxiliary triangle side is not an edge of \(G\).
+
+The weight of each individual witness contains the charged
+edge factors; every aggregate mass bounds the indicated
+group of meetings. The order and geometry decisions preceded
+all weights. Summing the four disjoint budgets gives
+\(C_w(D)\le k_w(G)\) for every \(w_e\ge1\) on the same drawing,
+as asserted in Theorem~\ref{thm:core}. \hfill\(\square\)

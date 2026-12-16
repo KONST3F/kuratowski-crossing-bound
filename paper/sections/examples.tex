@@ -1,0 +1,141 @@
+\section{Explicit drawings for special graph families}\label{sec:cores}
+
+The following elementary observation will be used repeatedly.
+If the crossings of a particular drawing can be assigned distinct
+members of \(\K(G)\), each containing the two edges that cross,
+then the drawing passes the weighted bound for every \(w_e\ge1\).
+Indeed the product for the crossing is at most the weight of the
+assigned subdivision. The assignment is extra data: existence of a
+subdivision through each crossing independently does not suffice.
+
+\begin{proposition}[Complete bipartite cores]\label{prop:complete-bipartite}
+Every \(K_{m,n}\) with \(m,n\ge3\) has one drawing that passes the
+bound for all choices of weights at least one.
+So does \(K_{3,n}\) with arbitrary additional edges in its
+three-vertex part and no additional edges in its \(n\)-vertex part.
+\end{proposition}
+
+\begin{proof}
+For the first assertion place one vertex of the \(m\)-vertex part on
+the negative horizontal semiaxis and the others on the positive
+horizontal semiaxis. Place the \(n\)-vertex part similarly on the
+vertical axis. Draw the edges as segments, with generic coordinates
+to avoid triple crossings. The interiors of the edges in the four
+open quadrants are disjoint from one another. Only the positive-positive
+quadrant can contain a crossing, since every other quadrant uses
+just one vertex on at least one axis. A crossing uses two vertices
+on each of the positive semiaxes. Assign the crossing the \(K_{3,3}\)
+on these four vertices and the two negative-axis vertices.
+For a fixed choice of two vertices on each positive axis, at most
+one pair of edges crosses: in the quadrilateral determined by the
+four points the two diagonals are the only crossing pair.
+Hence the assignments are distinct.
+
+For the second assertion put the three-vertex part at the corners
+\(a_0,a_1,a_2\) of a triangle with horizontal base \(a_0a_1\).
+Draw its present chords on the corresponding sides. Put one
+vertex \(b_*\) of the other part in the exterior disk of the triangle
+and join it to the corners by a three-armed star there. Put all
+other vertices \(b_i\) at distinct points of one horizontal segment
+in the interior, and draw their edges to the corners as segments.
+The edges to \(a_2\) lie above that segment and are mutually
+noncrossing. In the strip below it, each distinct pair \(b_i,b_j\)
+has exactly one crossing between an edge to \(a_0\) and an edge
+to \(a_1\), by their opposite orders on the base and upper line.
+No triangle side is crossed. Assign the crossing for \(\{b_i,b_j\}\)
+to the \(K_{3,3}\) on \(a_0,a_1,a_2,b_*,b_i,b_j\).
+\end{proof}
+
+\begin{proposition}[Six-vertex cores]\label{prop:six}
+Every simple graph containing a spanning \(K_{3,3}\) has one
+drawing that passes the weighted bound for all weights at least one.
+In particular, every simple \(3\)-connected graph on at most six
+vertices passes the weighted bound.
+\end{proposition}
+
+\begin{proof}
+Fix a spanning \(K_{3,3}\) with parts \(A,B\). Its nine edges are
+present; the only additional edges are chords within \(A\) or
+within \(B\).
+
+First suppose there is at most one such chord in each part. Label
+the cyclic order \(a_0,b_0,a_1,b_1,a_2,b_2\) so that any two
+present chords are \(a_0a_1\) and \(b_1b_2\), respectively.
+Draw the hexagon of bipartite edges in this order. Place the
+remaining edge \(a_0b_1\) and the present chords outside the hexagon.
+There they are noncrossing: the two chord endpoint pairs do not
+alternate, and \(a_0b_1\) shares an endpoint with each.
+Draw \(a_1b_2\) and \(a_2b_0\) inside the hexagon with one crossing.
+The original \(K_{3,3}\) pays for it.
+
+Otherwise, interchange the parts if necessary so that at least
+two of the three possible chords in \(A\) are present. View the
+following as a drawing of \(K_6\), deleting each absent chord
+afterwards. Draw the three vertices of \(A\) at
+\[
+ a_0=(0,0),\qquad a_1=(4,0),\qquad a_2=(0,4)
+\]
+and draw the three sides of the triangle.
+Put \(b_1=(1,1)\) and \(b_2=(1/2,1/10)\) inside, and draw their
+edges to the corners and the edge \(b_1b_2\) as segments.
+The vertex \(b_2\) is in the open triangle \(a_0a_1b_1\),
+and the segment \(b_2a_2\) exits that triangle across \(a_0b_1\),
+at \((5/11,5/11)\). It then stays in \(a_0a_2b_1\).
+All other inner edges lie in their indicated triangular sectors.
+Thus the only inner crossing is \(b_2a_2\) with \(b_1a_0\).
+
+Put \(b_3\) in the exterior disk and join it to the three corners
+by a noncrossing star. Its three sectors meet the sides
+\(a_0a_1,a_1a_2,a_2a_0\), respectively.
+Draw \(b_3b_2\) in the first exterior sector, across \(a_0a_1\),
+and then in the face \(a_0a_1b_2\) up to \(b_2\).
+Draw \(b_3b_1\) in the second exterior sector, across \(a_1a_2\),
+and then in the face \(a_1a_2b_1\) up to \(b_1\).
+These two arcs are disjoint except at \(b_3\) and have no
+additional intersections. This specifies all edges of \(K_6\).
+After removing absent chords, the original \(K_{3,3}\) still
+pays for the inner crossing. For each surviving exterior crossing of
+\(b_3b_i\) with a side of the triangle, use a \(K_5\) subdivision
+with branch set \(A\cup\{b_3,b_i\}\). If all three triangle
+sides are present, this is a \(K_5\). If one triangle side is absent,
+replace just that side by the length-two path through the remaining
+vertex of \(B\). All its other edges exist, including the two
+actually crossed edges. The witnesses for the two possible exterior
+crossings use different edges within \(B\) and hence are distinct;
+they are also different from the inner witness.
+
+To see the last assertion of the proposition, a nonplanar simple
+graph on at most five vertices must be \(K_5\), which has a drawing
+with one crossing, paid for by \(K_5\) itself.
+Now let \(G\) be nonplanar and \(3\)-connected on six vertices.
+By Kuratowski's theorem, either it has a spanning \(K_{3,3}\), or
+it contains a \(K_5\) subdivision. If the latter is a \(K_5\) on
+five vertices, select three neighbors of the sixth vertex (its
+degree is at least three) as the opposite part; this gives a
+spanning \(K_{3,3}\). If the subdivision uses all six, write
+\(a\)--\(v\)--\(b\) for the sole subdivided edge, and take a
+third neighbor \(c\) of \(v\). Put \(a,b,c\) in a part opposite
+to \(v\). All needed cross edges among the five former \(K_5\)
+vertices exist, since the only possibly missing pair is \(ab\),
+which lies inside one part. This gives a spanning \(K_{3,3}\)
+again. The planar case is immediate.
+\end{proof}
+
+\begin{corollary}[Restricted transfer]\label{cor:restricted}
+Suppose a multigraph can be reduced to planar graphs and simple
+\(3\)-connected graphs on at most six vertices by the induction
+moves in the proof of Theorem~\ref{thm:transfer}:
+coalescing parallels, splitting at a component or cut vertex, and
+splitting at a two-vertex cut while adding the respective virtual edges
+in the two augmented sides. Then it passes the weighted
+bound for every real edge-weight assignment \(w_e\ge1\).
+The same holds if any terminal core instead belongs to one of the
+families in Proposition~\ref{prop:complete-bipartite}.
+\end{corollary}
+
+\begin{proof}
+This is the same induction, using the specified decomposition
+and the unconditional core drawings. The decomposition concerns
+only the graphs; the weights calculated at each step are
+admissible and each terminal assertion holds at those weights.
+\end{proof}

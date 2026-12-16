@@ -1,0 +1,191 @@
+\section{Counting lifts of subdivisions}\label{sec:mass}
+
+A two-vertex separation will mean \(G=A\cup B\),
+\(V(A)\cap V(B)=\{s,t\}\) with \(s\ne t\), and \(E(A)\cap E(B)=\varnothing\).
+For \(F=A,B\) define the mass
+\[
+         p_F=\sum_{P\ \mathrm{simple}\ s\text{--}t\ \mathrm{path\ in}\ F} w(E(P)).
+\]
+Each summand refers to an actual edge set, including the choices of
+parallel edges. Suppose \(p_A,p_B\ge1\).
+Form \(A^+\) by adding a virtual edge \(a=st\) of weight \(p_B\)
+and \(B^+\) by adding a virtual edge \(b=st\) of weight \(p_A\).
+A virtual edge is distinct from any real \(st\)-edge.
+
+\begin{lemma}[Mass inequality]\label{lem:mass}
+With these definitions,
+\[
+                 k_w(A^+)+k_w(B^+)\ \le\ k_w(G).
+\]
+\end{lemma}
+
+\begin{proof}
+A subdivision in \(A^+\) not using \(a\) remains unchanged.
+A subdivision \(Q\) using \(a\) gives one subdivision
+\[
+            (Q\setminus\{a\})\cup E(P)
+\]
+for each simple \(s\)--\(t\) path \(P\) in \(B\), because the internal
+vertices of \(P\) are disjoint from \(A\). This only lengthens a
+subdivision branch, and preserves every branch vertex.
+Its intersection with \(E(B)\) recovers \(P\), and the remainder
+recovers \(Q\) on restoring \(a\).
+An unchanged subdivision has empty intersection with \(E(B)\).
+The lifts from \(A^+\) are therefore distinct, and the sum of
+weights of the lifts of \(Q\) is exactly
+\[
+               w(Q\setminus\{a\})\sum_{P}w(E(P))=w(Q).
+\]
+The same argument applies from \(B^+\).
+All branch vertices of a lift from either side lie on that side.
+If lifts from opposite sides had identical edge sets, their branch
+vertices would therefore all lie in \(\{s,t\}\). A subdivision
+under consideration has at least five vertices of degree greater
+than two, a contradiction. Both disjoint collections of lifts
+lie in \(\K(G)\), giving the inequality.
+\end{proof}
+
+\section{Joining the drawings}\label{sec:joining}
+
+For \(v=s,t\) write
+\(d_F^w(v)=\sum_{e\in E(F),\,e\ni v}w_e\).
+These sums do not include virtual edges.
+
+\begin{lemma}[Drawing inequality]\label{lem:draw}
+Suppose \(d_F^w(v)\le p_F\) for both \(F=A,B\) and \(v=s,t\).
+For any drawings \(D_A,D_B\) of \(A^+,B^+\), respectively,
+there is a drawing \(D\) of \(G\) with
+\[
+                     C_w(D)\ \le\ C_w(D_A)+C_w(D_B).
+\]
+Either virtual edge may be crossed in its own drawing.
+\end{lemma}
+
+\begin{proof}
+Choose a small disk about an interior point of each virtual edge
+away from all crossings. Each disk meets just that edge, in one
+arc. Remove the open disks and identify the two new boundary circles
+so that the halves ending at the two copies of \(s\) are joined,
+and likewise for \(t\). Gluing the two complementary disks yields
+a sphere. The former virtual edges now give two disjoint simple
+guides, one from \(s_A\) to \(s_B\), the other from \(t_A\) to \(t_B\).
+Their meetings with real edges are exactly the old virtual-edge
+crossings.
+
+Around each pole copy take a small disk meeting only its incident
+arcs; around the remainder of each guide take a thin band.
+The two bands and their endpoint neighborhoods can be chosen
+disjoint from each other. In each band, outside disjoint tiny
+crossing disks, no real arc is present. In each crossing disk a
+single real edge traverses the band transversely.
+These neighborhoods can be chosen as usual by taking small
+neighborhoods of the finitely many transverse meetings and
+narrowing the bands on the compact subarcs between them.
+
+At pole \(v\), retain the copy on the side with the larger total
+real incident weight, and move all the real arc ends of the other
+copy along its guide. On the donor disk boundary their ports form
+a linear order when cut at the guide port. Replace the donor
+star by disjoint arcs from these ports to parallel tracks in the
+band, in that order. At the recipient end, let these tracks
+enter the freed sector of the guide and join the retained vertex
+without further crossings. Remove the guide. The two pole moves
+use disjoint neighborhoods, so they can be performed independently,
+even if the donor side is different at \(s\) and \(t\).
+A real \(st\)-edge then still forms one trace; if both its ends are
+moved, the two distinct tracks at its ends are joined by its
+original middle arc.
+
+At each old guide crossing with a real edge \(f\), the new tracks
+contribute at most \(q_v w_f\), where
+\(q_v=\min\{d_A^w(v),d_B^w(v)\}\) is the total weight of the moving
+arc ends in that band. This holds point by point: the segment of
+\(f\) meets each track once, the tracks do not meet each other,
+and outside these bands the real arcs have not moved. By hypothesis
+\(q_v\le p_A,p_B\); this pays for the new meetings out of the old
+charge \(p_Bw_f\) in \(D_A\) or \(p_Aw_f\) in \(D_B\), as applicable.
+Old real-real crossings are not replicated.
+
+A trace of an edge \(f\) can temporarily cross itself if it also
+contributes a moving track at one of these sites. Count this as
+\(w_f^2\) for the calculation above. There are finitely many
+double points and no triple points after local separation of the
+tracks. Split the trace at its self-crossings, retain a simple
+path in this finite subdivided trace joining its endpoints, and
+smooth corners near the self-crossings in disks containing no
+other edge. This deletes self-intersections and cannot introduce
+new crossings with other edges. Thus the same upper charge applies
+to a drawing by simple arcs.
+\end{proof}
+
+\section{Reduction to simple three-connected cores}\label{sec:induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Induct lexicographically on \((|V(G)|,|E(G)|)\).
+A parallel class can be merged to one edge of weight equal to the sum
+of its weights. No Kuratowski subdivision uses two members of a
+parallel class, because it is a subdivision of a simple graph.
+Expanding the sum therefore gives the same \(k_w\) before and after
+the merge. The number of edges decreases. In the resulting drawing
+replace the merged arc by a parallel bundle in a thin strip and
+extend the bundle into its endpoint sectors. At an original
+crossing the product of the merged weights is exactly the sum of
+products of all the pairs of parallel tracks that cross there.
+This expansion preserves the crossing cost.
+
+For disconnected graphs draw the components in disjoint disks.
+For graphs with a cut vertex use disjoint sectors of that vertex
+for the two or more pieces. To place one such drawing in a closed disk with the chosen vertex
+on its boundary, remove a small open disk in an incident face, tangent
+to the vertex inside that face sector. The complementary closed disk
+contains the whole drawing, unchanged, and contains that vertex on
+its boundary. A subdivision of \(K_5\) or \(K_{3,3}\) is
+\(2\)-connected and cannot meet edges on opposite sides of a
+cut vertex or in different components. Thus the relevant counts
+and costs add. The pieces have smaller induction parameters
+(isolated vertices can be set aside). Simple graphs with at most
+three vertices are planar.
+
+It remains to consider a simple \(2\)-connected graph on at least four
+vertices. The \(3\)-connected case is the premise. Otherwise choose a
+two-vertex cut \(\{s,t\}\), divide the components of \(G-\{s,t\}\)
+into two nonempty groups, and form the two sides. Put a real edge
+\(st\), if any, on one side only. A component of \(G-\{s,t\}\)
+has a neighbor at each pole, for otherwise the other pole would be
+a cut vertex. For each incident edge at \(s\) on a given side,
+one can start a simple path with that edge and proceed through its
+component to \(t\); a real \(st\)-edge is itself such a path.
+Different first edges give different paths. Since all weights
+are at least one, the weight of each chosen path is at least that
+of its first edge. Thus \(p_F\ge d_F^w(s)\), and also
+\(p_F\ge d_F^w(t)\) by reversing the roles of the poles.
+In particular \(p_A,p_B\ge1\).
+
+Both augmented sides \(A^+,B^+\) have fewer vertices than \(G\).
+The category of weights is closed under the sums and products used
+to define the virtual weights. Apply induction to the augmented
+sides, Lemma~\ref{lem:draw} to join their drawings, and
+Lemma~\ref{lem:mass} to bound the sum of their budgets.
+This proves the claim. If one allows loops, discard them first and
+restore them as simple closed curves in separate sectors, meeting
+only at their base vertex when it is shared.
+No counted subdivision uses a loop.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+One implication is Theorem~\ref{thm:transfer} with unit input
+weights. Conversely suppose the unweighted statement for all
+multigraphs. Given positive integer weights, replace each edge
+\(e\) by \(w_e\) parallel copies, forming a multigraph \(G'\).
+The Kuratowski count of \(G'\) is \(k_w(G)\), by independent
+choices of the copies of the edges in each subdivision.
+Choose an unweighted drawing of \(G'\) with at most this many
+crossings and independently retain one uniformly chosen copy of
+each edge \(e\). If a crossing is between copies of different
+edges \(e,f\), it survives with probability \(1/(w_e w_f)\);
+its expected weighted contribution is one. A crossing between
+copies of the same original edge is not retained. The expected
+weighted cost therefore is at most \(k_w(G)\), and some selection
+has at most that cost. This proves even the all-multigraph
+weighted assertion for integer weights.
+\end{proof}

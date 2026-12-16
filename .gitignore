@@ -1,0 +1,31 @@
+# Lean and Python build products
+/lean/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.trace
+__pycache__/
+*.py[cod]
+.venv/
+
+# TeX intermediates. The typeset paper belongs in the repository.
+/paper/build/
+/paper/**/*.aux
+/paper/**/*.bbl
+/paper/**/*.blg
+/paper/**/*.fdb_latexmk
+/paper/**/*.fls
+/paper/**/*.log
+/paper/**/*.out
+/paper/**/*.synctex*
+/paper/**/*.toc
+
+# Local editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.zip

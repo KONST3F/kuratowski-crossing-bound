@@ -1,0 +1,71 @@
+--- a/Batteries/Tactic/Lint/Frontend.lean
++++ b/Batteries/Tactic/Lint/Frontend.lean
+@@ -343,7 +343,7 @@
+   let mut decls ← getDeclsInCurrModule
+   let modules := env.header.moduleNames.map (pkg.isPrefixOf ·)
+   return env.constants.map₁.fold (init := decls) fun decls declName _ =>
+-    if modules[env.const2ModIdx[declName]?.get!]! then
++    if modules[(env.getModuleIdxFor? declName).get!]! then
+       decls.push declName
+     else decls
+ 
+--- a/Batteries/Tactic/OpenPrivate.lean
++++ b/Batteries/Tactic/OpenPrivate.lean
+@@ -33,7 +33,8 @@
+ 
+ /-- Get the list of declarations in a module (referenced by index). -/
+ def Environment.declsInModuleIdx (env : Environment) (idx : ModuleIdx) : List Name :=
+-  env.const2ModIdx.fold (fun acc n i => if i = idx then n :: acc else acc) []
++  env.constants.map₁.fold (init := []) fun acc n _ =>
++    if env.getModuleIdxFor? n == some idx then n :: acc else acc
+ 
+ /-- Add info to the info tree corresponding to a module name. -/
+ def Elab.addModuleInfo [Monad m] [MonadInfoTree m] (stx : Ident) : m Unit := do
+--- a/Mathlib/Data/Ordering/Basic.lean
++++ b/Mathlib/Data/Ordering/Basic.lean
+@@ -35,12 +35,6 @@
+ 
+ @[simp] lemma compares_gt [LT α] (a b : α) : Compares gt a b = (a > b) := rfl
+ 
+-/-- `o₁.dthen fun h => o₂(h)` is like `o₁.then o₂` but `o₂` is allowed to depend on
+-`h : o₁ = .eq`. -/
+-@[macro_inline] def dthen :
+-    (o : Ordering) → (o = .eq → Ordering) → Ordering
+-  | .eq, f => f rfl
+-  | o, _ => o
+ 
+ end Ordering
+ 
+--- a/Mathlib/Data/Sigma/Basic.lean
++++ b/Mathlib/Data/Sigma/Basic.lean
+@@ -67,7 +67,9 @@
+ 
+ protected theorem eq {α : Type*} {β : α → Type*} : ∀ {p₁ p₂ : Σ a, β a} (h₁ : p₁.1 = p₂.1),
+     (Eq.recOn h₁ p₁.2 : β p₂.1) = p₂.2 → p₁ = p₂
+-  | ⟨_, _⟩, _, rfl, rfl => rfl
++  | ⟨a, b⟩, ⟨a', b'⟩, h₁, h₂ => by
++    cases h₁
++    exact congrArg (Sigma.mk a) h₂
+ 
+ /-- A version of `Iff.mp Sigma.ext_iff` for functions from a nonempty type to a sigma type. -/
+ theorem _root_.Function.eq_of_sigmaMk_comp {γ : Type*} [Nonempty γ]
+--- a/Mathlib/LinearAlgebra/DirectSum/TensorProduct.lean
++++ b/Mathlib/LinearAlgebra/DirectSum/TensorProduct.lean
+@@ -96,7 +96,7 @@
+ theorem directSumLeft_tmul_lof (i : ι₁) (x : M₁ i) (y : M₂') :
+     directSumLeft R S M₁ M₂' (DirectSum.lof S _ _ i x ⊗ₜ[R] y) =
+     DirectSum.lof S _ _ i (x ⊗ₜ[R] y) := by
+-  simpa [directSumLeft] using! lequivCongrLeft_lof S (by simp) _ _ rfl
++  simpa [directSumLeft] using! lequivCongrLeft_lof S (e := Equiv.prodUnique ι₁ Unit) (i := (i, ())) (k := i) rfl _ _ rfl
+ 
+ @[simp]
+ theorem directSumLeft_symm_lof_tmul (i : ι₁) (x : M₁ i) (y : M₂') :
+@@ -128,7 +128,7 @@
+ theorem directSumRight_tmul_lof (x : M₁') (i : ι₂) (y : M₂ i) :
+     directSumRight R S M₁' M₂ (x ⊗ₜ[R] DirectSum.lof R _ _ i y) =
+     DirectSum.lof S _ _ i (x ⊗ₜ[R] y) := by
+-  simpa [directSumRight] using! lequivCongrLeft_lof S (by simp) _ _ rfl
++  simpa [directSumRight] using! lequivCongrLeft_lof S (e := Equiv.uniqueProd ι₂ Unit) (i := ((), i)) (k := i) rfl _ _ rfl
+ 
+ @[simp]
+ theorem directSumRight_symm_lof_tmul (x : M₁') (i : ι₂) (y : M₂ i) :

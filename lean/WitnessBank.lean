@@ -1,0 +1,11 @@
+import WitnessBankTripod
+import WitnessBankMixed
+import WitnessBankPairs0
+import WitnessBankPairs1
+import WitnessBankPairs2
+import WitnessBankPairs3
+import WitnessBankPairs4
+import WitnessBankPairs5
+import WitnessBankPairs6
+import WitnessBankPairs7
+import WitnessBankPairs8

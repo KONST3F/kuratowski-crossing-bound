@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion
+  % Use a single Latin Modern italic design at all text sizes.
+  \DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic.otf]:mapping=tex-text;"}{}
+\else
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=159mm,top=27mm,bottom=26mm,
+            headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\ifdefined\XeTeXversion
+  \DeclareMathSizes{14.4}{10.95}{8}{6}
+  \DeclareFontFamily{OMS}{papersymbols}{\skewchar\font48}
+  \DeclareFontShape{OMS}{papersymbols}{m}{n}{<-9.5>lmsy8<9.5->lmsy10}{}
+  \SetSymbolFont{symbols}{normal}{OMS}{papersymbols}{m}{n}
+  \DeclareFontFamily{OT1}{paperoperators}{}
+  \DeclareFontShape{OT1}{paperoperators}{m}{n}{<-9.5>rm-lmr8<9.5->rm-lmr10}{}
+  \SetSymbolFont{operators}{normal}{OT1}{paperoperators}{m}{n}
+  \DeclareMathSizes{12}{10.95}{8}{6}
+\fi
+\usepackage{tikz}
+\usepackage[hidelinks,pdfencoding=unicode]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Crossing numbers and Kuratowski subdivision counts},
+  pdfauthor={},pdfsubject={},pdfcreator={},pdfproducer={}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\DeclareMathOperator{\crn}{cr}
+\newcommand{\K}{\mathcal K}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Crossing numbers and\\Kuratowski subdivision counts}
+\end{center}
+
+\begin{abstract}
+We prove that the topological crossing number of any finite
+multigraph is at most the number of its Kuratowski subdivisions,
+counted by edge sets. For simple \(3\)-connected graphs we construct
+one drawing that works for every assignment of real edge weights
+at least one: charge each crossing by the product of its two edge
+weights, and each subdivision by the product of all its edge
+weights. A two-vertex-separation transfer extends the weighted
+inequality to every finite multigraph, allowing the drawing to
+depend on the weights. The weight of a virtual edge is the total
+product weight of the simple pole-to-pole paths on the opposite
+side; it both counts subdivision lifts and pays for rerouting.
+At unit weights the theorem answers the crossing question of
+Czabarka, Helm, and T\'oth. No straight-line bound is asserted.
+\end{abstract}
+
+\section{Introduction and statements}\label{sec:setting}
+
+All graphs are finite and undirected. Parallel edges, if present,
+are distinct, and for now we exclude loops. Let \(\K(G)\) consist of
+the subsets of \(E(G)\) that form a subdivision of \(K_5\) or
+\(K_{3,3}\); only the vertices incident with these edges are included
+in the subgraph. We count edge sets, not embeddings or
+isomorphism types. Write \(k(G)=|\K(G)|\).
+
+In a drawing on the sphere the vertices are distinct points. Nonloop
+edges are simple arcs joining their endpoints. When loops are allowed,
+each is a simple closed curve based at its vertex. Edge interiors avoid
+all vertices and meet one another only in finitely many transverse
+double points. A crossing counts as a point, so repeated
+crossings of two edges are counted separately. Intersections of
+adjacent edges away from their common endpoints are allowed and
+charged. These conventions give the usual unweighted topological
+crossing number: if two edges incident with the same vertex cross in their
+interiors, one may exchange the arcs from that vertex to the crossing, smooth there, and erase any resulting self-loops in the
+arc traces. This removes at least one crossing and does not increase
+the unweighted number. This operation is not asserted to preserve
+weighted costs. Removing a point away from the drawing identifies
+the spherical and planar problems. No straight-line claim is made.
+
+Assign each edge \(e\) a weight \(w_e\ge1\). For any edge set \(Q\)
+put \(w(Q)=\prod_{e\in Q}w_e\), and define
+\[
+  k_w(G)=\sum_{Q\in\K(G)}w(Q),\qquad
+  C_w(D)=\sum_{p\ \mathrm{crossing\ of}\ D} w_{e(p)}w_{f(p)} .
+\]
+An intersection at a common vertex is not a crossing.
+We say that \(G\) passes the weighted bound for a prescribed
+weight assignment if there is a drawing \(D\) with \(C_w(D)\le k_w(G)\).
+
+Czabarka, Helm, and T\'oth \cite{cht} prove the unweighted bound for
+\(k\le2\) and give a general upper bound \(\binom{3k+7}{2}\).
+Their Problem~1 asks whether the largest crossing number of a loopless
+multigraph with exactly \(k\) such subgraphs equals \(k\) for every \(k\ge1\). Disjoint copies of \(K_5\) attain
+this value, so only the upper bound is at issue.
+
+\begin{theorem}\label{thm:global}
+For each finite multigraph \(G\) and each assignment of real
+weights \(w_e\ge1\), there is a drawing \(D\) with
+\(C_w(D)\le k_w(G)\). In particular \(\crn(G)\le k(G)\).
+The maximum of \(\crn(G)\) over multigraphs with \(k(G)=k\)
+is \(k\) for each nonnegative integer \(k\).
+\end{theorem}
+
+The construction for simple three-connected graphs gives a stronger
+quantifier: the drawing itself does not depend on the weights.
+
+\begin{theorem}\label{thm:core}
+Every finite simple \(3\)-connected graph \(G\) has a drawing \(D\)
+such that \(C_w(D)\le k_w(G)\) for every \(w_e\ge1\).
+\end{theorem}
+
+\begin{theorem}[Weighted transfer]\label{thm:transfer}
+Let the admissible weights be the positive integers, or all real
+numbers at least one. If every simple \(3\)-connected graph
+passes the weighted bound for every admissible assignment, then
+every finite multigraph passes it for every such assignment.
+It suffices to have a drawing for each assignment; a single drawing
+working simultaneously for all assignments is not required.
+\end{theorem}
+
+\begin{corollary}[Integer formulation]\label{cor:equiv}
+The unweighted assertion \(\crn(G)\le k(G)\) for every finite
+multigraph is equivalent to the weighted assertion for simple
+\(3\)-connected graphs and positive integer weights.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Apply Theorem~\ref{thm:transfer} to Theorem~\ref{thm:core} and
+then set all weights to one for the unweighted assertion.
+For equality when \(k\ge1\), take \(k\) disjoint copies of \(K_5\).
+Each copy contributes one subdivision and needs at least one
+crossing of its own edges. Draw the copies in disjoint disks,
+with one crossing each. A planar graph attains equality at \(k=0\).
+\end{proof}
+
+Sections~\ref{sec:mass}--\ref{sec:induction} prove the transfer
+and the integer equivalence. Sections~\ref{sec:setup}--\ref{sec:sum}
+prove the weighted core theorem by separating the budgets of
+individual external parts, pairs of external parts, and actual
+crossed chords of a fixed Kuratowski subdivision.
+Appendix~\ref{sec:cores} records direct constructions for selected
+families, independent of the general core theorem.
+
+\input{sections/transfer}
+
+\input{sections/core}
+
+\appendix
+\input{sections/examples}
+
+\section*{Formalization and review status}
+The accompanying Lean sources use polygonal drawings in the plane.
+Such drawings give upper bounds in the topological model used here.
+The formal statements include attainment and sharpness in the polygonal
+model. They do not assert a general equivalence of drawing models.
+The argument for sharpness on the sphere is given in
+Section~\ref{sec:setting}. A multi-agent AI system assisted with the
+mathematical review, editing and preparation of this version under
+human direction. No independent peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cht}
+\'E.~Czabarka, A.~Helm, and G.~T\'oth,
+\emph{A quantitative Kuratowski theorem},
+\arxiv{2611.19641v1} (2026).
+\end{thebibliography}
+
+\end{document}
