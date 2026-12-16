@@ -1,5 +1,7 @@
 # Crossing numbers and Kuratowski subdivision counts
 
+[![DOI: 10.5281/zenodo.25308594](https://zenodo.org/badge/DOI/10.5281/zenodo.25308594.svg)](https://doi.org/10.5281/zenodo.25308594)
+
 [Manuscript (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [Paper-to-Lean map](paper/LEAN-CORRESPONDENCE.md) · [Crossing theorem](lean/CrossingTheorem.lean) · [Real weights](lean/CrossingReal.lean) · [Independent type checks](lean/VerifyGlobal.lean)
 
 For a finite undirected multigraph $G$, let $k(G)$ count the **edge sets** that are subdivisions of $K_5$ or $K_{3,3}$. Isomorphic copies using different edge sets count separately. Two descriptions of the same edge set count once. The bound and its sharpness are
@@ -100,9 +102,25 @@ Run `python3 -I -B computations/finite_routes.py` for the standalone finite chec
 
 ## Citation
 
-Please cite this work by title and version. Include a stable link to the version you used when available.
+Please cite the [archived version](https://zenodo.org/records/25308594) by title and DOI.
 
-> *Crossing numbers and Kuratowski subdivision counts*. Version 1.0.0, 2026. Manuscript and Lean 4 formalization.
+> *Crossing numbers and Kuratowski subdivision counts* (2026). Version v1.0.0 [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25308594](https://doi.org/10.5281/zenodo.25308594)
+
+<details>
+<summary>Copy BibTeX</summary>
+
+```bibtex
+@misc{KuratowskiCrossingBound2026,
+  title        = {{Crossing numbers and Kuratowski subdivision counts}},
+  year         = {2026},
+  version      = {v1.0.0},
+  howpublished = {Zenodo preprint},
+  doi          = {10.5281/zenodo.25308594},
+  url          = {https://doi.org/10.5281/zenodo.25308594}
+}
+```
+
+</details>
 
 ## Licenses
 
